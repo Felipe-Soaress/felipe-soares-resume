@@ -108,9 +108,9 @@ export function HeroArtwork() {
   const formattedRepos = `${PROFILE.reposCount}+`;
 
   return (
-    <div className="relative pt-4 pb-10 sm:pb-12">
-      {/* Floating top-right credentials pill */}
-      <div className="mb-3 flex justify-end sm:absolute sm:top-0 sm:right-2 sm:z-20 sm:mb-0">
+    <div className="relative flex flex-col gap-3">
+      {/* Top-right credentials pill */}
+      <div className="flex justify-end">
         <div className="inline-flex items-center gap-2 rounded-full border border-line-accent bg-[var(--bg-header)] px-3.5 py-1.5 font-mono text-[11px] font-medium text-fg shadow-[var(--card-shadow)] backdrop-blur-xl tabular-nums">
           <span className="h-1.5 w-1.5 rounded-full bg-status" aria-hidden="true" />
           <span>
@@ -203,9 +203,9 @@ export function HeroArtwork() {
         </div>
       </div>
 
-      {/* Overlapping lower-right Design System & Engineering Craft mini-card (replaces PixiJS preview) */}
-      <div className="mt-3 sm:absolute sm:right-3 sm:bottom-0 sm:z-20 sm:mt-0 sm:w-[270px]">
-        <div className="surface-card rounded-xl border-line-strong p-3.5 shadow-2xl">
+      {/* Right-aligned Design System & Engineering Craft mini-card (zero overlap with inspector content) */}
+      <div className="flex justify-end">
+        <div className="surface-card w-full rounded-xl border-line-strong p-3.5 shadow-xl sm:w-[290px]">
           <div className="flex items-center justify-between gap-2">
             <span className="font-mono text-[10px] font-medium tracking-[0.08em] uppercase text-accent">
               UI Craft & Tokens
