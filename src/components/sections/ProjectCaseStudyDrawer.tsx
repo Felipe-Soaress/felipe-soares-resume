@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { Building2, Calendar, Lock, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
@@ -52,14 +53,17 @@ export function ProjectCaseStudyDrawer({ project, onClose }: ProjectCaseStudyDra
     };
   }, [project, onClose]);
 
+  if (typeof document === 'undefined') {
+    return null;
+  }
+
   const copy = project ? t.projects.items[project.id] : null;
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {project && copy ? (
-        <div className="fixed inset-0 z-50 flex justify-end">
+        <div key={project.id} className="fixed inset-0 z-50 flex justify-end">
           <motion.div
-            key="case-study-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -70,7 +74,6 @@ export function ProjectCaseStudyDrawer({ project, onClose }: ProjectCaseStudyDra
           />
 
           <motion.aside
-            key={project.id}
             role="dialog"
             aria-modal="true"
             aria-labelledby="case-study-title"
@@ -148,6 +151,7 @@ export function ProjectCaseStudyDrawer({ project, onClose }: ProjectCaseStudyDra
           </motion.aside>
         </div>
       ) : null}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }
