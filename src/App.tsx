@@ -1,3 +1,4 @@
+import { MotionConfig } from 'motion/react';
 import { LanguageProvider } from './context/LanguageContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { Footer } from './components/layout/Footer';
@@ -12,22 +13,24 @@ import { Skills } from './components/sections/Skills';
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <LanguageProvider>
-        <div className="flex min-h-screen flex-col bg-base text-fg-secondary">
-          <SkipLink />
-          <Header />
-          <main id="main-content" tabIndex={-1} className="flex-1">
-            <Hero />
-            <About />
-            <Projects />
-            <Experience />
-            <Skills />
-            <Contact />
-          </main>
-          <Footer />
-        </div>
-      </LanguageProvider>
-    </ThemeProvider>
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <LanguageProvider>
+          <div className="flex min-h-screen flex-col bg-base text-fg-secondary">
+            <SkipLink />
+            <Header />
+            <main id="main-content" tabIndex={-1} className="flex-1">
+              <Hero />
+              <About />
+              <Projects />
+              <Experience />
+              <Skills />
+              <Contact />
+            </main>
+            <Footer />
+          </div>
+        </LanguageProvider>
+      </ThemeProvider>
+    </MotionConfig>
   );
 }

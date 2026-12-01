@@ -1,13 +1,9 @@
-import { useId } from 'react';
-
 interface BrandLogoProps {
   className?: string;
 }
 
-/** Geometric slanted "F" monogram matching the brand identity; always decorative (parent provides accessible name). */
+/** Geometric precision "F" monogram in editorial monochrome with a surgical cobalt marker. */
 export function BrandLogo({ className = 'h-7 w-7' }: BrandLogoProps) {
-  const gradientId = useId();
-
   return (
     <svg
       viewBox="0 0 32 32"
@@ -16,17 +12,21 @@ export function BrandLogo({ className = 'h-7 w-7' }: BrandLogoProps) {
       focusable="false"
       className={className}
     >
-      <defs>
-        <linearGradient id={gradientId} x1="4" y1="28" x2="28" y2="4" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="var(--accent-cyan)" />
-          <stop offset="0.52" stopColor="var(--accent-indigo)" />
-          <stop offset="1" stopColor="var(--accent-violet)" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M12.5 5h14.5l-2.3 4.8h-9.8l-1.4 3h8.7l-2.3 4.8h-8.7L7.5 27H2.5L12.5 5Z"
-        fill={`url(#${gradientId})`}
+      <rect
+        x="1"
+        y="1"
+        width="30"
+        height="30"
+        rx="7"
+        fill="var(--bg-elevated)"
+        stroke="var(--border-strong)"
+        strokeWidth="1.2"
       />
+      <path
+        d="M11 8.5h11.5v3.4h-7.8v3.3h6.4v3.3h-6.4v5H11V8.5Z"
+        fill="var(--text-primary)"
+      />
+      <rect x="20.2" y="20.3" width="3.2" height="3.2" rx="0.8" fill="var(--accent-indigo)" />
     </svg>
   );
 }

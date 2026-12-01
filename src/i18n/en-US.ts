@@ -30,11 +30,18 @@ export const enUS: TranslationDictionary = {
   },
   hero: {
     badge: (years) => `${years}+ Years of Experience`,
+    location: 'Londrina, BR · Remote',
     titleLead: 'Senior Frontend',
     titleAccent: 'Engineer',
     subtitle:
       'I build fast, scalable and accessible web applications — from microfrontends and design systems to headless CMS platforms and AI-assisted workflows.',
     ctaPrimary: 'Explore my work',
+    ctaResume: 'Download CV',
+    metricsCommitsLabel: 'Commits',
+    metricsReposLabel: 'Repositories',
+    metricsOrgCaption: 'Shipped at Fortis Games',
+    stackLabel: 'Core architecture',
+    systemLabel: 'Microfrontend & Design System Topology',
   },
   about: {
     eyebrow: 'About me',
@@ -53,10 +60,21 @@ export const enUS: TranslationDictionary = {
     },
   },
   projects: {
-    eyebrow: 'Selected projects',
-    title: 'My recent work',
+    eyebrow: 'Selected case studies',
+    title: 'Selected work',
     viewAll: 'View all projects',
-    comingSoon: 'Link coming soon',
+    comingSoon: 'Read technical case study',
+    readCaseStudy: 'Read case study',
+    caseStudyBadge: 'Technical Case Study',
+    closeCaseStudy: 'Close case study',
+    caseStudySections: {
+      challenge: 'Context & challenge',
+      architecture: 'Architecture & technical decisions',
+      impact: 'Key outcomes',
+      stack: 'Technologies',
+    },
+    privateProjectNote:
+      'Built for internal production platforms. Public demo links and visual previews will be attached here when open-source showcase builds are published.',
     techLabel: 'Technologies',
     items: {
       'game-ops-platform': {
@@ -64,16 +82,63 @@ export const enUS: TranslationDictionary = {
         description:
           'Central operations platform for in-game events, store catalogs and game content, with shared auth and RBAC across teams.',
         imageAlt: 'Screenshot of the game operations platform',
+        caseStudy: {
+          period: '2024 – 2026',
+          company: 'Fortis Games',
+          challenge:
+            'Independent game teams needed a unified internal operations hub to manage live events, store items, and content catalogs without duplicating auth, permissions, or UI components across repositories.',
+          architecture: [
+            'Established an extensible microfrontend shell allowing independent teams to integrate applications while inheriting shared authentication and Role-Based Access Control (RBAC).',
+            'Published versioned, reusable component libraries as internal npm packages to keep visual and interaction patterns consistent across tools.',
+            'Extended Model Context Protocol (MCP) tooling integrated with Claude Code so QA engineers and Producers could query game IDs, packages, availability, and pricing directly.',
+          ],
+          impact: [
+            'Accelerated cross-team feature delivery across 30+ repositories with a single source of truth for UI and access control.',
+            'Streamlined live-ops workflows for scheduling in-game events, catalog updates, and player-facing store offerings.',
+          ],
+        },
       },
       'analytics-moderation': {
         title: 'Analytics & Moderation Suite',
-        description: 'Creator analytics dashboards and video moderation workflows with real-time processing status.',
+        description:
+          'Creator analytics dashboards and video moderation workflows with real-time processing status.',
         imageAlt: 'Screenshot of the analytics and moderation dashboards',
+        caseStudy: {
+          period: '2021 – 2024',
+          company: 'Fortis Games & Oktagon Games',
+          challenge:
+            'Moderation and support teams were handling high-volume player-uploaded videos, reports, and creator metrics across fragmented tools, slowing down review decisions and failure recovery.',
+          architecture: [
+            'Designed a unified video moderation interface consolidating automated validation signals, processing statuses, comments, and player reports.',
+            'Built modular frontend dashboards within an Nx monorepo and microfrontend architecture with Remix, React, Tailwind CSS, and real-time WebSocket updates.',
+            'Enabled moderators to approve, remove, or re-trigger failed validation pipelines directly from the review queue.',
+          ],
+          impact: [
+            'Reduced friction for moderation and support operations by bringing validation status, history, and recovery actions into one screen.',
+            'Delivered clear creator analytics covering views, audience interactions, and player spending.',
+          ],
+        },
       },
       'web-game-lab': {
-        title: 'Web Game & Interactive Lab',
-        description: 'Playable web game prototypes shipped in weekly cycles with PixiJS and AI-assisted workflows.',
-        imageAlt: 'Screenshot of a PixiJS web game prototype',
+        title: 'Headless CMS & Web Game Lab',
+        description:
+          'Multi-locale Sanity CMS architecture for corporate web platforms alongside rapid weekly interactive web prototypes.',
+        imageAlt: 'Preview of headless CMS architecture and interactive web prototypes',
+        caseStudy: {
+          period: '2024 – 2026',
+          company: 'Fortis Games',
+          challenge:
+            'Delivering a scalable multi-region corporate platform with dynamic game pages and automated compliance workflows, while rapidly validating new web concepts in weekly incubation cycles.',
+          architecture: [
+            'Evaluated Sanity and Builder.io through technical POCs, then architected the Sanity dataset and dynamic document renderers as the sole frontend developer for ~80% of the build.',
+            'Implemented multi-language routing, geolocation-based content delivery, Greenhouse job board integration, and automated SBOM third-party license publishing via custom skills.',
+            'Prototyped playable web experiences with PixiJS and AI-assisted development workflows inside weekly iteration loops.',
+          ],
+          impact: [
+            'Empowered non-technical teams to publish localized game pages, company articles, and compliance documentation independently.',
+            'Consistently shipped playable interactive builds at the close of every weekly incubation sprint.',
+          ],
+        },
       },
     },
   },
@@ -173,7 +238,7 @@ export const enUS: TranslationDictionary = {
     eyebrow: 'Contact',
     title: 'Open to new opportunities',
     description:
-      'Available for Senior Frontend Engineer roles, technical collaborations, or a good chat about tech and games.',
+      'Available for Senior Frontend Engineer roles, technical collaborations, or a good chat about architecture and web craft.',
     cta: 'Get in touch',
     copyEmail: 'Copy email address',
     copied: 'Email address copied to clipboard.',

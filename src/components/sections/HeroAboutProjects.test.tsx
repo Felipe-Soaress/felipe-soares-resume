@@ -52,6 +52,9 @@ describe('Hero, About & Projects sections', () => {
     const placeholderEvent = new MouseEvent('click', { bubbles: true, cancelable: true });
     fireEvent(placeholderLink, placeholderEvent);
     expect(placeholderEvent.defaultPrevented).toBe(true);
+    expect(screen.getByRole('dialog', { name: /game platform & ops tooling/i })).toBeInTheDocument();
+
+    fireEvent.keyDown(document, { key: 'Escape' });
 
     const realLink = screen.getByRole('link', { name: /analytics & moderation suite/i });
     expect(realLink).toHaveAttribute('href', 'https://example.com/project');

@@ -47,23 +47,23 @@ export function Experience() {
             title={t.experience.title}
           />
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <Badge variant="accent">
-              <GitCommitHorizontal aria-hidden="true" className="h-3.5 w-3.5 text-cyan" />
+              <GitCommitHorizontal aria-hidden="true" className="h-3.5 w-3.5 text-accent" />
               <span>{t.experience.highlight(formattedCommits, formattedRepos)}</span>
             </Badge>
 
             <button
               type="button"
               onClick={toggleAll}
-              className="rounded-full border border-line bg-elevated px-3.5 py-1.5 text-xs font-semibold text-fg-secondary transition-colors hover:border-line-accent hover:bg-elevated-hover hover:text-fg"
+              className="pressable rounded-full border border-line bg-elevated px-3.5 py-1.5 text-xs font-medium text-fg-secondary hover:border-line-strong hover:bg-elevated-hover hover:text-fg"
             >
               {allExpanded ? t.experience.collapseAll : t.experience.expandAll}
             </button>
           </div>
         </div>
 
-        <ol className="mt-10 space-y-4">
+        <ol className="mt-10 space-y-3.5">
           {EXPERIENCE_ITEMS.map((role) => (
             <ExperienceRoleItem
               key={role.id}
