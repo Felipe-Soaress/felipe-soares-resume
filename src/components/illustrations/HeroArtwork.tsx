@@ -10,7 +10,7 @@ export function HeroArtwork() {
 
   return (
     <div className="surface-card rounded-2xl p-2">
-      <div className="rounded-[10px] border border-line bg-base/70">
+      <div className="rounded-[10px] border border-line bg-canvas/70">
         {/* Top metrics strip */}
         <div className="grid grid-cols-2 divide-x divide-line border-b border-line">
           <div className="p-4 sm:p-5">
