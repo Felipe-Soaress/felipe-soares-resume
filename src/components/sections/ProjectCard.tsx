@@ -29,7 +29,7 @@ export function ProjectCard({ project, onOpenCaseStudy }: ProjectCardProps) {
   const href = isPlaceholder ? '#' : project.url;
 
   return (
-    <article className="gradient-border surface-card group relative flex h-full flex-col overflow-hidden rounded-2xl p-2 focus-within:ring-2 focus-within:ring-[var(--focus-ring)] focus-within:ring-offset-2 focus-within:ring-offset-base hover:border-line-accent">
+    <article className="gradient-border surface-card group relative flex h-full flex-col overflow-hidden rounded-2xl p-2 focus-within:ring-2 focus-within:ring-[var(--focus-ring)] focus-within:ring-offset-2 focus-within:ring-offset-canvas hover:border-line-accent">
       {/* Concentric inner preview frame: outer 16px - 8px padding = 8px (rounded-lg) */}
       <div className="relative aspect-[16/9] overflow-hidden rounded-lg border border-line bg-subtle">
         {project.image ? (

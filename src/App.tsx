@@ -16,7 +16,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <ThemeProvider>
         <LanguageProvider>
-          <div className="flex min-h-screen flex-col bg-base text-fg-secondary">
+          <div className="flex min-h-screen flex-col bg-canvas text-fg-secondary">
             <SkipLink />
             <Header />
             <main id="main-content" tabIndex={-1} className="flex-1">
