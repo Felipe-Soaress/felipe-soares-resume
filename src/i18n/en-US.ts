@@ -120,23 +120,23 @@ export const enUS: TranslationDictionary = {
         },
       },
       'web-game-lab': {
-        title: 'Headless CMS & Web Game Lab',
+        title: 'Corporate Platform & Headless CMS',
         description:
-          'Multi-locale Sanity CMS architecture for corporate web platforms alongside rapid weekly interactive web prototypes.',
-        imageAlt: 'Preview of headless CMS architecture and interactive web prototypes',
+          'Multi-locale Sanity CMS architecture powering corporate web pages, geolocation content, Greenhouse jobs, and automated compliance docs.',
+        imageAlt: 'Preview of the headless CMS and corporate platform architecture',
         caseStudy: {
           period: '2024 – 2026',
           company: 'Fortis Games',
           challenge:
-            'Delivering a scalable multi-region corporate platform with dynamic game pages and automated compliance workflows, while rapidly validating new web concepts in weekly incubation cycles.',
+            'Building a scalable, multi-region corporate web platform with dynamic game pages, localized publishing, and automated third-party license compliance without bottlenecks for engineering.',
           architecture: [
-            'Evaluated Sanity and Builder.io through technical POCs, then architected the Sanity dataset and dynamic document renderers as the sole frontend developer for ~80% of the build.',
-            'Implemented multi-language routing, geolocation-based content delivery, Greenhouse job board integration, and automated SBOM third-party license publishing via custom skills.',
-            'Prototyped playable web experiences with PixiJS and AI-assisted development workflows inside weekly iteration loops.',
+            'Led technology evaluations and POCs comparing Sanity and Builder.io, then served as sole frontend developer for ~80% of the production implementation.',
+            'Architected the Sanity dataset and dynamic document renderers supporting multiple languages, geolocation-based content, Greenhouse job listings, and dedicated game pages.',
+            'Automated third-party license documentation through a custom AI skill that processed Unibom SBOM files, classified dependencies against internal policies, and prepared content for Sanity.',
           ],
           impact: [
             'Empowered non-technical teams to publish localized game pages, company articles, and compliance documentation independently.',
-            'Consistently shipped playable interactive builds at the close of every weekly incubation sprint.',
+            'Established a maintainable, type-safe content architecture ready for rapid expansion across titles and regions.',
           ],
         },
       },

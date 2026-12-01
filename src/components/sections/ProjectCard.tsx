@@ -1,10 +1,21 @@
 import type { MouseEvent } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, BarChart3, Boxes, Layers } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
-import type { ProjectItem } from '../../data/projects';
+import type { ProjectIconId, ProjectItem } from '../../data/projects';
 import { isSafeExternalUrl, resolveAssetUrl } from '../../utils/assets';
 import { ProjectPlaceholder } from '../ui/ProjectPlaceholder';
 import { TagList } from '../ui/TagList';
+
+function ProjectBadgeIcon({ icon }: { icon: ProjectIconId }) {
+  switch (icon) {
+    case 'gamepad':
+      return <Boxes aria-hidden="true" className="h-4 w-4 text-accent" />;
+    case 'chart':
+      return <BarChart3 aria-hidden="true" className="h-4 w-4 text-violet" />;
+    case 'sparkles':
+      return <Layers aria-hidden="true" className="h-4 w-4 text-accent" />;
+  }
+}
 
 interface ProjectCardProps {
   project: ProjectItem;
@@ -18,8 +29,8 @@ export function ProjectCard({ project, onOpenCaseStudy }: ProjectCardProps) {
   const href = isPlaceholder ? '#' : project.url;
 
   return (
-    <article className="surface-card group relative flex h-full flex-col overflow-hidden rounded-2xl p-2 focus-within:ring-2 focus-within:ring-[var(--focus-ring)] focus-within:ring-offset-2 focus-within:ring-offset-base hover:border-line-strong">
-      {/* Concentric inner frame: outer 16px - 8px padding = 8px (rounded-lg) */}
+    <article className="gradient-border surface-card group relative flex h-full flex-col overflow-hidden rounded-2xl p-2 focus-within:ring-2 focus-within:ring-[var(--focus-ring)] focus-within:ring-offset-2 focus-within:ring-offset-base hover:border-line-accent">
+      {/* Concentric inner preview frame: outer 16px - 8px padding = 8px (rounded-lg) */}
       <div className="relative aspect-[16/9] overflow-hidden rounded-lg border border-line bg-subtle">
         {project.image ? (
           <img
@@ -31,6 +42,10 @@ export function ProjectCard({ project, onOpenCaseStudy }: ProjectCardProps) {
         ) : (
           <ProjectPlaceholder variant={project.placeholderVariant} />
         )}
+
+        <span className="absolute top-2.5 left-2.5 inline-flex h-8 w-8 items-center justify-center rounded-md border border-line-strong bg-[var(--bg-header)] backdrop-blur-md">
+          <ProjectBadgeIcon icon={project.icon} />
+        </span>
       </div>
 
       <div className="flex flex-1 flex-col px-3.5 pt-4 pb-3">
@@ -63,7 +78,7 @@ export function ProjectCard({ project, onOpenCaseStudy }: ProjectCardProps) {
 
           <span
             aria-hidden="true"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-subtle text-fg-secondary transition-all duration-150 ease-[var(--ease-out)] group-hover:border-line-strong group-hover:text-fg"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-subtle text-fg-secondary transition-all duration-150 ease-[var(--ease-out)] group-hover:border-line-accent group-hover:text-accent"
           >
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 ease-[var(--ease-out)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>

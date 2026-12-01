@@ -2,6 +2,7 @@ import { useId } from 'react';
 
 export function ContactBackdrop() {
   const uid = useId();
+  const arcGrad = `${uid}-arc`;
   const glowGrad = `${uid}-glow`;
 
   return (
@@ -14,14 +15,19 @@ export function ContactBackdrop() {
       preserveAspectRatio="none"
     >
       <defs>
-        <radialGradient id={glowGrad} cx="90%" cy="15%" r="55%">
+        <radialGradient id={glowGrad} cx="88%" cy="18%" r="58%">
           <stop offset="0%" stopColor="var(--glow-indigo)" />
-          <stop offset="65%" stopColor="var(--glow-cyan)" />
+          <stop offset="60%" stopColor="var(--glow-cyan)" />
           <stop offset="100%" stopColor="transparent" />
         </radialGradient>
+        <linearGradient id={arcGrad} x1="620" y1="300" x2="1100" y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="var(--accent-cyan)" stopOpacity="0.55" />
+          <stop offset="60%" stopColor="var(--accent-violet)" stopOpacity="0.4" />
+          <stop offset="100%" stopColor="var(--accent-cyan)" stopOpacity="0.15" />
+        </linearGradient>
       </defs>
       <rect width="1120" height="300" fill={`url(#${glowGrad})`} />
-      <path d="M680 310 C770 155 910 40 1140 -10" stroke="var(--border-strong)" strokeWidth="1" />
+      <path d="M640 310 C730 140 880 30 1130 -10" stroke={`url(#${arcGrad})`} strokeWidth="1.25" />
     </svg>
   );
 }

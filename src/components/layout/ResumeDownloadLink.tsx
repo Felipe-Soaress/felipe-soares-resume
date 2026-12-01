@@ -39,10 +39,10 @@ export const ResumeDownloadLink = forwardRef<HTMLAnchorElement, ResumeDownloadLi
         download={resume.downloadName}
         aria-label={t.a11y.resumeDownload}
         onClick={onClick}
-        className="pressable hidden place-items-center rounded-full border border-line-strong bg-elevated px-3.5 py-1.5 text-xs font-medium text-fg hover:border-line-accent hover:bg-elevated-hover md:inline-grid xl:px-4"
+        className="pressable hidden place-items-center rounded-full border border-line-accent bg-[var(--bg-header)] px-3.5 py-1.5 text-xs font-semibold text-accent shadow-[0_0_20px_-8px_var(--glow-indigo)] backdrop-blur-md hover:bg-elevated-hover md:inline-grid xl:px-4"
       >
         <span className="col-start-1 row-start-1 inline-flex items-center gap-1.5 whitespace-nowrap">
-          <Download aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-fg-secondary" />
+          <Download aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
           <span>{t.nav.resume}</span>
         </span>
         {sizer ? (

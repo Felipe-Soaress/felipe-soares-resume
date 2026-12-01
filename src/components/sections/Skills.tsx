@@ -83,10 +83,10 @@ export function Skills() {
                     onClick={() => setActiveId(category.id)}
                     onKeyDown={handleTabKeyDown(index)}
                     className={cn(
-                      'pressable relative z-10 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors',
+                      'pressable relative z-10 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors',
                       isSelected
-                        ? 'border-transparent text-[var(--cta-fg)]'
-                        : 'border-line bg-elevated text-fg-secondary hover:border-line-strong hover:bg-elevated-hover hover:text-fg',
+                        ? 'border-transparent text-white'
+                        : 'border-line bg-elevated text-fg-secondary hover:border-line-accent hover:bg-elevated-hover hover:text-fg',
                     )}
                   >
                     {isSelected ? (
@@ -94,7 +94,7 @@ export function Skills() {
                         layoutId="skills-active-tab"
                         transition={SPRING_INDICATOR}
                         aria-hidden="true"
-                        className="absolute inset-0 -z-10 rounded-full bg-[var(--cta-bg)]"
+                        className="bg-accent-gradient absolute inset-0 -z-10 rounded-full shadow-sm"
                       />
                     ) : null}
                     {t.skills.categories[category.id]}
@@ -133,7 +133,7 @@ export function Skills() {
                     return (
                       <li
                         key={label}
-                        className="surface-card flex items-center gap-3 rounded-xl px-4 py-3.5 hover:border-line-strong"
+                        className="surface-card flex items-center gap-3 rounded-xl px-4 py-3.5 hover:border-line-accent"
                       >
                         <SkillIcon id={skill.icon} className="h-5 w-5 shrink-0" />
                         <span className="text-sm font-medium text-fg">{label}</span>

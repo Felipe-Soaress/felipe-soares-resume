@@ -15,7 +15,7 @@ export function LanguageSwitcher() {
     <div
       role="group"
       aria-label={t.a11y.language}
-      className="inline-flex items-center rounded-full border border-line bg-elevated p-0.5 font-mono text-[11px] font-medium"
+      className="inline-flex items-center rounded-full border border-line-strong bg-[var(--bg-header)] p-0.5 font-mono text-[11px] font-medium backdrop-blur-md"
     >
       {OPTIONS.map((option) => {
         const active = locale === option.locale;
@@ -37,7 +37,7 @@ export function LanguageSwitcher() {
                 layoutId="lang-switcher-pill"
                 transition={SPRING_INDICATOR}
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 rounded-full border border-line-strong bg-elevated-hover"
+                className="absolute inset-0 -z-10 rounded-full border border-line-accent bg-elevated-hover"
               />
             ) : null}
             {option.shortLabel}

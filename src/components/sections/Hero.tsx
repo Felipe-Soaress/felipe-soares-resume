@@ -18,25 +18,25 @@ export function Hero() {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative py-12 sm:py-16 lg:py-20"
+      className="studio-atmosphere relative overflow-x-clip py-12 sm:py-16 lg:py-20"
     >
-      <div className="container-page">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-7">
-            <motion.p
+      <div className="container-page relative z-10">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-6">
+            <motion.div
               variants={HERO_ITEM_VARIANTS}
               initial="hidden"
               animate="visible"
               custom={0}
-              className="mb-5 inline-flex flex-wrap items-center gap-2 font-mono text-[11px] font-medium tracking-[0.08em] uppercase text-fg-muted tabular-nums"
+              className="mb-5 inline-flex flex-wrap items-center gap-2 rounded-full border border-line-strong bg-[var(--bg-header)] px-3.5 py-1.5 font-mono text-[11px] font-medium text-fg-secondary backdrop-blur-md tabular-nums"
             >
-              <span className="h-2 w-2 rounded-full bg-status" aria-hidden="true" />
-              <span>{t.hero.badge(PROFILE.experienceYears)}</span>
+              <span className="h-2 w-2 rounded-full bg-status shadow-[0_0_8px_var(--status-dot)]" aria-hidden="true" />
+              <span className="text-fg">{t.hero.badge(PROFILE.experienceYears)}</span>
               <span aria-hidden="true" className="text-line-strong">
                 ·
               </span>
               <span>{t.hero.location}</span>
-            </motion.p>
+            </motion.div>
 
             <motion.h1
               id="hero-heading"
@@ -44,13 +44,13 @@ export function Hero() {
               initial="hidden"
               animate="visible"
               custom={0.05}
-              className="tracking-[-0.035em]"
+              className="tracking-[-0.032em]"
             >
-              <span className="block text-4xl font-extrabold text-fg sm:text-6xl lg:text-[4.25rem] lg:leading-[1.04]">
+              <span className="block text-4xl font-extrabold text-fg sm:text-5xl lg:text-[3.75rem] lg:leading-[1.06]">
                 {PROFILE.name}
               </span>
-              <span className="mt-1.5 block text-2xl font-bold text-fg-secondary sm:text-4xl lg:text-[2.65rem] lg:leading-[1.1]">
-                {t.hero.titleLead} {t.hero.titleAccent}
+              <span className="mt-1.5 block text-2xl font-bold text-fg-secondary sm:text-3xl lg:text-[2.25rem] lg:leading-[1.15]">
+                {t.hero.titleLead} <span className="text-gradient">{t.hero.titleAccent}</span>
               </span>
             </motion.h1>
 
@@ -59,7 +59,7 @@ export function Hero() {
               initial="hidden"
               animate="visible"
               custom={0.1}
-              className="mt-6 max-w-[52ch] text-base leading-relaxed text-fg-secondary sm:text-[17px]"
+              className="mt-5 max-w-[50ch] text-base leading-relaxed text-fg-secondary sm:text-[17px]"
             >
               {t.hero.subtitle}
             </motion.p>
@@ -73,7 +73,7 @@ export function Hero() {
             >
               <a
                 href="#projects"
-                className="cta-primary group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold sm:px-6 sm:py-3"
+                className="cta-primary group inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold sm:px-6 sm:py-3"
               >
                 <span>{t.hero.ctaPrimary}</span>
                 <ArrowRight
@@ -85,9 +85,9 @@ export function Hero() {
               <a
                 href={resumeHref}
                 download={resume.downloadName}
-                className="pressable inline-flex items-center gap-2 rounded-full border border-line-strong bg-elevated px-5 py-2.5 text-sm font-medium text-fg hover:border-line-accent hover:bg-elevated-hover sm:py-3"
+                className="pressable inline-flex items-center gap-2 rounded-xl border border-line-strong bg-[var(--bg-header)] px-5 py-2.5 text-sm font-medium text-fg backdrop-blur-md hover:border-line-accent hover:bg-elevated-hover sm:py-3"
               >
-                <Download aria-hidden="true" className="h-4 w-4 text-fg-secondary" />
+                <Download aria-hidden="true" className="h-4 w-4 text-accent" />
                 <span>{t.hero.ctaResume}</span>
               </a>
 
@@ -95,7 +95,7 @@ export function Hero() {
                 <ExternalLink
                   href={PROFILE.github}
                   ariaLabel={t.contact.github}
-                  className={iconActionClassName('md')}
+                  className={iconActionClassName('md', 'rounded-xl')}
                 >
                   <GitHubIcon className="h-4 w-4" />
                 </ExternalLink>
@@ -103,7 +103,7 @@ export function Hero() {
                 <ExternalLink
                   href={PROFILE.linkedin}
                   ariaLabel={t.contact.linkedin}
-                  className={iconActionClassName('md')}
+                  className={iconActionClassName('md', 'rounded-xl')}
                 >
                   <LinkedInIcon className="h-4 w-4" />
                 </ExternalLink>
@@ -116,7 +116,7 @@ export function Hero() {
             initial="hidden"
             animate="visible"
             custom={0.18}
-            className="lg:col-span-5"
+            className="lg:col-span-6"
           >
             <HeroArtwork />
           </motion.div>

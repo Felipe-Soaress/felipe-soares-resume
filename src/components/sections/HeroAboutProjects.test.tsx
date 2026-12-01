@@ -29,6 +29,10 @@ describe('Hero, About & Projects sections', () => {
       'href',
       'https://github.com/Felipe-Soaress',
     );
+    expect(screen.getByRole('button', { name: /microfrontends/i })).toHaveAttribute('aria-pressed', 'true');
+    const cmsBtn = screen.getByRole('button', { name: /sanity cms/i });
+    fireEvent.click(cmsBtn);
+    expect(cmsBtn).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('renders About section with 4 core engineering pillars', () => {

@@ -120,23 +120,23 @@ export const ptBR: TranslationDictionary = {
         },
       },
       'web-game-lab': {
-        title: 'Plataforma Headless CMS e Protótipos Web',
+        title: 'Plataforma Corporativa e Headless CMS',
         description:
-          'Arquitetura multi-idioma em Sanity CMS para plataforma corporativa e ciclos semanais de prototipação interativa na web.',
-        imageAlt: 'Prévia da arquitetura headless CMS e protótipos web interativos',
+          'Arquitetura multi-idioma em Sanity CMS para páginas corporativas, conteúdo por geolocalização, vagas do Greenhouse e compliance automatizado.',
+        imageAlt: 'Prévia da arquitetura headless CMS e plataforma corporativa',
         caseStudy: {
           period: '2024 – 2026',
           company: 'Fortis Games',
           challenge:
-            'Entregar uma plataforma corporativa multi-região com páginas dinâmicas de jogos e automação de compliance, além de validar conceitos web interativos em ciclos semanais de incubação.',
+            'Construir uma plataforma web corporativa multi-região com páginas dinâmicas de jogos, publicação localizada e documentação automatizada de licenças sem depender de engenharia a cada atualização.',
           architecture: [
-            'Conduzi POCs técnicas entre Sanity e Builder.io e arquitetei o dataset do Sanity e renderizadores dinâmicos atuando como único dev frontend em ~80% do projeto.',
-            'Implementei múltiplos idiomas, conteúdo por geolocalização, vagas via Greenhouse e automação de licenças de terceiros a partir de arquivos SBOM.',
-            'Prototipei experiências web jogáveis com PixiJS e fluxos assistidos por IA em ciclos curtos de entrega semanal.',
+            'Conduzi avaliações técnicas e POCs entre Sanity e Builder.io, atuando como único desenvolvedor frontend em ~80% da implementação em produção.',
+            'Arquitetei o dataset do Sanity e renderizadores dinâmicos com suporte a múltiplos idiomas, conteúdo por geolocalização, vagas do Greenhouse e páginas dedicadas por jogo.',
+            'Automatizei a documentação de licenças de terceiros via skill customizada processando arquivos SBOM do Unibom, classificando dependências e preparando o conteúdo para publicação no Sanity.',
           ],
           impact: [
-            'Deu autonomia para times não técnicos publicarem páginas localizadas de jogos, artigos e documentação legal.',
-            'Entregou builds interativos testáveis ao final de cada sprint semanal de incubação.',
+            'Deu autonomia para times não técnicos publicarem páginas localizadas de jogos, artigos e documentação de compliance.',
+            'Estabeleceu uma arquitetura tipada e escalável pronta para expansão entre novos títulos e regiões.',
           ],
         },
       },
