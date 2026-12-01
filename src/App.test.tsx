@@ -52,6 +52,23 @@ describe('App integration & WCAG accessibility', () => {
     timeoutSpy.mockRestore();
   });
 
+  it('opens project case study drawer in a portal outside inert <main> and closes via the close button', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const main = screen.getByRole('main');
+    await user.click(screen.getByRole('link', { name: /game platform & ops tooling/i }));
+
+    const dialog = screen.getByRole('dialog', { name: /game platform & ops tooling/i });
+    expect(main).toHaveAttribute('inert');
+    // Portal must live outside <main> so setting inert on background landmarks never freezes the drawer itself
+    expect(main.contains(dialog)).toBe(false);
+    expect(dialog.closest('[inert]')).toBeNull();
+
+    await user.click(screen.getByRole('button', { name: /close case study/i }));
+    expect(main).not.toHaveAttribute('inert');
+  });
+
   it.each([
     ['dark', 'en-US'],
     ['dark', 'pt-BR'],
