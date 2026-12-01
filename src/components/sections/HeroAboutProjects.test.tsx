@@ -29,6 +29,10 @@ describe('Hero, About & Projects sections', () => {
       'href',
       'https://github.com/Felipe-Soaress',
     );
+    expect(screen.getByRole('button', { name: /microfrontends/i })).toHaveAttribute('aria-pressed', 'true');
+    const cmsBtn = screen.getByRole('button', { name: /sanity cms/i });
+    fireEvent.click(cmsBtn);
+    expect(cmsBtn).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('renders About section with 4 core engineering pillars', () => {
@@ -52,6 +56,9 @@ describe('Hero, About & Projects sections', () => {
     const placeholderEvent = new MouseEvent('click', { bubbles: true, cancelable: true });
     fireEvent(placeholderLink, placeholderEvent);
     expect(placeholderEvent.defaultPrevented).toBe(true);
+    expect(screen.getByRole('dialog', { name: /game platform & ops tooling/i })).toBeInTheDocument();
+
+    fireEvent.keyDown(document, { key: 'Escape' });
 
     const realLink = screen.getByRole('link', { name: /analytics & moderation suite/i });
     expect(realLink).toHaveAttribute('href', 'https://example.com/project');

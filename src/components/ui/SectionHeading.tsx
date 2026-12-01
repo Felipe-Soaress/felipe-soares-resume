@@ -17,11 +17,11 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div className={className}>
-      <p className="mb-3 flex items-center gap-3 text-[11px] font-semibold tracking-[0.14em] uppercase text-cyan">
+      <p className="mb-2.5 inline-flex items-center gap-2.5 font-mono text-[11px] font-medium tracking-[0.12em] uppercase text-accent">
+        <span className="h-1.5 w-1.5 rounded-full bg-status" aria-hidden="true" />
         <span>{eyebrow}</span>
-        <span className="eyebrow-rule" aria-hidden="true" />
       </p>
-      <h2 id={id} className="text-3xl font-bold tracking-tight text-fg sm:text-4xl">
+      <h2 id={id} className="text-2xl font-bold tracking-[-0.028em] text-fg sm:text-3xl lg:text-[2.2rem]">
         {title}
         {accentTitle ? (
           <>
@@ -30,7 +30,7 @@ export function SectionHeading({
           </>
         ) : null}
       </h2>
-      {description ? <p className="mt-3 max-w-[60ch] text-base text-fg-secondary">{description}</p> : null}
+      {description ? <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-fg-secondary sm:text-base">{description}</p> : null}
     </div>
   );
 }

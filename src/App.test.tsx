@@ -13,11 +13,11 @@ describe('App integration & WCAG accessibility', () => {
 
   it('renders complete landmark structure with a single h1, unbroken heading hierarchy, and omits phone number', () => {
     render(<App />);
-    expect(screen.getByRole('banner')).toBeInTheDocument();
+    expect(screen.getByRole('banner')).not.toHaveAttribute('role');
     expect(screen.getByRole('main')).toHaveAttribute('id', 'main-content');
-    expect(screen.getByRole('contentinfo')).toBeInTheDocument();
+    expect(screen.getByRole('contentinfo')).not.toHaveAttribute('role');
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole('group', { name: /find me online/i })).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: /find me online/i })).toBeInTheDocument();
     expect(document.body.textContent).not.toContain('99650-1981');
 
     // Verify heading levels never skip (e.g. h2 -> h4)
@@ -50,6 +50,23 @@ describe('App integration & WCAG accessibility', () => {
     // Clipboard failure fallback should stay visible (no 4000ms auto-clear timer)
     expect(timeoutSpy).not.toHaveBeenCalledWith(expect.any(Function), 4000);
     timeoutSpy.mockRestore();
+  });
+
+  it('opens project case study drawer in a portal outside inert <main> and closes via the close button', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const main = screen.getByRole('main');
+    await user.click(screen.getByRole('link', { name: /game platform & ops tooling/i }));
+
+    const dialog = screen.getByRole('dialog', { name: /game platform & ops tooling/i });
+    expect(main).toHaveAttribute('inert');
+    // Portal must live outside <main> so setting inert on background landmarks never freezes the drawer itself
+    expect(main.contains(dialog)).toBe(false);
+    expect(dialog.closest('[inert]')).toBeNull();
+
+    await user.click(screen.getByRole('button', { name: /close case study/i }));
+    expect(main).not.toHaveAttribute('inert');
   });
 
   it.each([

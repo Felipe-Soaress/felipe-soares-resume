@@ -41,6 +41,11 @@ describe('theme.css WCAG AA contrast and print tokens', () => {
     expect(contrastRatio(statusTextHex!, '#f8fafc')).toBeGreaterThanOrEqual(4.5);
   });
 
+  it('does not define --color-base in @theme so Tailwind text-base keeps font-size semantics instead of setting canvas color', () => {
+    expect(themeCss).not.toMatch(/--color-base\s*:/);
+    expect(themeCss).toMatch(/--color-canvas\s*:\s*var\(--bg-base\)/);
+  });
+
   it('overrides dark CSS text/surface tokens inside @media print so headings stay legible on white paper', () => {
     const printBlock = themeCss.match(/@media print\s*\{([\s\S]*)\}\s*$/)?.[1] ?? '';
     expect(printBlock).toContain('--text-primary:');

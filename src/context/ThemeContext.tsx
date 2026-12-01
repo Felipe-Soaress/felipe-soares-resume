@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 export type Theme = 'dark' | 'light';
 export const THEME_STORAGE_KEY = 'felipe-resume-theme';
 
-const THEME_COLORS: Record<Theme, string> = { dark: '#060913', light: '#f8fafc' };
+const THEME_COLORS: Record<Theme, string> = { dark: '#07090d', light: '#f4f7f9' };
 
 function isTheme(value: unknown): value is Theme {
   return value === 'dark' || value === 'light';

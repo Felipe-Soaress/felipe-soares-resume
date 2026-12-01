@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <script>
       // Apply the saved theme before first paint to avoid a flash of the wrong theme (dark is the default).
       (function () {
@@ -20,10 +21,11 @@
           if (savedLocale === 'pt-BR' || savedLocale === 'en-US') locale = savedLocale;
         } catch (e) {}
         if (!locale) {
-          var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+          var langs = Array.prototype.slice.call(navigator.languages || []);
+          if (navigator.language) langs.push(navigator.language);
           locale = 'en-US';
           for (var i = 0; i < langs.length; i++) {
-            var tag = String(langs[i] || '').toLowerCase();
+            var tag = String(langs[i] || '').trim().toLowerCase();
             if (tag.indexOf('pt') === 0) { locale = 'pt-BR'; break; }
             if (tag.indexOf('en') === 0) { locale = 'en-US'; break; }
           }
@@ -37,7 +39,7 @@
       content="Felipe Soares — Senior Frontend Engineer with 8+ years building fast, scalable and accessible web applications with React, TypeScript, microfrontends and design systems."
     />
     <meta name="author" content="Felipe Soares da Silva" />
-    <meta name="theme-color" content="#060913" />
+    <meta name="theme-color" content="#07090d" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="canonical" href="%SITE_URL%" />
 
@@ -67,7 +69,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     />
 
     <script type="application/ld+json">

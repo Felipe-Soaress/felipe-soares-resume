@@ -1,8 +1,8 @@
 import { useEffect, useRef, type RefObject } from 'react';
-import { Download } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useLanguage } from '../../context/LanguageContext';
-import { PROFILE } from '../../data/profile';
-import { resolveAssetUrl } from '../../utils/assets';
+import { DURATION, EASE_DRAWER } from '../../utils/motion';
+import { ResumeDownloadLink } from './ResumeDownloadLink';
 
 export interface NavItem {
   href: string;
@@ -17,7 +17,7 @@ interface MobileMenuProps {
 }
 
 export function MobileMenu({ isOpen, onClose, triggerRef, navItems }: MobileMenuProps) {
-  const { locale, t } = useLanguage();
+  const { t } = useLanguage();
   const firstLinkRef = useRef<HTMLAnchorElement | null>(null);
   const wasOpenRef = useRef(false);
   const skipFocusRestoreRef = useRef(false);
@@ -38,6 +38,12 @@ export function MobileMenu({ isOpen, onClose, triggerRef, navItems }: MobileMenu
     skipFocusRestoreRef.current = false;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    // Make obscured page landmarks inert so keyboard focus and screen readers stay out of background content.
+    const backgroundLandmarks = Array.from(document.querySelectorAll<HTMLElement>('main, footer'));
+    const previousInert = backgroundLandmarks.map((el) => el.hasAttribute('inert'));
+    backgroundLandmarks.forEach((el) => el.setAttribute('inert', ''));
+
     firstLinkRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -60,60 +66,64 @@ export function MobileMenu({ isOpen, onClose, triggerRef, navItems }: MobileMenu
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      backgroundLandmarks.forEach((el, index) => {
+        if (!previousInert[index]) {
+          el.removeAttribute('inert');
+        }
+      });
       document.removeEventListener('keydown', handleKeyDown);
       desktopMedia.removeEventListener?.('change', handleViewportChange);
     };
   }, [isOpen, onClose, triggerRef]);
-
-  if (!isOpen) return null;
 
   const closeWithoutFocusRestore = () => {
     skipFocusRestoreRef.current = true;
     onClose();
   };
 
-  const resume = PROFILE.resumePdf[locale];
-  const resumeHref = resolveAssetUrl(resume.file);
-
   return (
-    <div id="mobile-menu" className="lg:hidden">
-      <div
-        className="fixed inset-x-0 top-16 bottom-0 z-30 bg-black/50 backdrop-blur-xs"
-        aria-hidden="true"
-        onClick={onClose}
-      />
-      <nav
-        aria-label={t.a11y.mobileNav}
-        className="fixed inset-x-0 top-16 z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-elevated px-5 py-6 shadow-2xl"
-      >
-        <div className="mx-auto flex max-w-md flex-col gap-4">
-          <a
-            ref={firstLinkRef}
-            href={resumeHref}
-            download={resume.downloadName}
-            aria-label={t.a11y.resumeDownload}
-            onClick={closeWithoutFocusRestore}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-accent-gradient px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-opacity hover:opacity-95"
+    <AnimatePresence>
+      {isOpen ? (
+        <div id="mobile-menu" className="lg:hidden">
+          <motion.div
+            key="mobile-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: DURATION.base, ease: EASE_DRAWER }}
+            className="fixed inset-x-0 top-[4.5rem] bottom-0 z-30 bg-black/55 backdrop-blur-xs"
+            aria-hidden="true"
+            onClick={onClose}
+          />
+          <motion.nav
+            key="mobile-drawer"
+            aria-label={t.a11y.mobileNav}
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: DURATION.drawer, ease: EASE_DRAWER }}
+            className="fixed inset-x-3 top-[4.75rem] z-40 max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-line-strong bg-elevated px-5 py-6 shadow-2xl sm:inset-x-5"
           >
-            <Download aria-hidden="true" className="h-4 w-4" />
-            <span>{t.nav.resume}</span>
-          </a>
+            <div className="mx-auto flex max-w-md flex-col gap-4">
+              <ResumeDownloadLink ref={firstLinkRef} variant="mobile" onClick={closeWithoutFocusRestore} />
 
-          <ul className="flex flex-col divide-y divide-line">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  onClick={closeWithoutFocusRestore}
-                  className="block py-3 text-base font-medium text-fg-secondary transition-colors hover:text-fg"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+              <ul className="flex flex-col divide-y divide-line">
+                {navItems.map((item) => (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      onClick={closeWithoutFocusRestore}
+                      className="block py-3 text-base font-medium text-fg-secondary transition-colors hover:text-fg"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </motion.nav>
         </div>
-      </nav>
-    </div>
+      ) : null}
+    </AnimatePresence>
   );
 }

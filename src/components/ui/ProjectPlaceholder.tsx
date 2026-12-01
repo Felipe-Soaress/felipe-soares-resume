@@ -1,4 +1,3 @@
-import { useId } from 'react';
 import type { ProjectPlaceholderVariant } from '../../data/projects';
 
 interface ProjectPlaceholderProps {
@@ -6,14 +5,10 @@ interface ProjectPlaceholderProps {
 }
 
 /**
- * Thematic vector artwork shown when a project has `image: null`.
- * Uses theme tokens so it integrates cleanly with both dark and light modes.
+ * Architectural vector blueprint shown when a project has `image: null`.
+ * Designed in editorial monochrome with a single surgical cobalt focal marker.
  */
 export function ProjectPlaceholder({ variant }: ProjectPlaceholderProps) {
-  const uid = useId();
-  const bgId = `${uid}-bg`;
-  const accentId = `${uid}-accent`;
-
   return (
     <svg
       viewBox="0 0 480 270"
@@ -23,131 +18,149 @@ export function ProjectPlaceholder({ variant }: ProjectPlaceholderProps) {
       className="h-full w-full object-cover"
       preserveAspectRatio="xMidYMid slice"
     >
-      <defs>
-        <linearGradient id={bgId} x1="0" y1="0" x2="480" y2="270" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="var(--bg-subtle)" />
-          <stop offset="0.55" stopColor="var(--bg-elevated)" />
-          <stop offset="1" stopColor="var(--bg-base)" />
-        </linearGradient>
-        <linearGradient id={accentId} x1="40" y1="220" x2="440" y2="40" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="var(--accent-cyan)" />
-          <stop offset="0.5" stopColor="var(--accent-indigo)" />
-          <stop offset="1" stopColor="var(--accent-violet)" />
-        </linearGradient>
-      </defs>
+      <rect width="480" height="270" fill="var(--bg-subtle)" />
 
-      <rect width="480" height="270" fill={`url(#${bgId})`} />
-
-      {/* Subtle architectural grid */}
-      <g stroke="var(--border-subtle)" strokeWidth="1" opacity="0.7">
+      {/* Subtle architectural coordinate grid */}
+      <g stroke="var(--border-subtle)" strokeWidth="1">
         <path d="M0 54h480M0 108h480M0 162h480M0 216h480" />
         <path d="M96 0v270M192 0v270M288 0v270M384 0v270" />
       </g>
 
       {variant === 'game-ops' && (
         <g>
-          <circle cx="380" cy="56" r="110" fill="var(--glow-indigo)" />
-          <circle cx="110" cy="210" r="95" fill="var(--glow-cyan)" />
-          {/* Modular ops workspace panels */}
-          <rect x="64" y="42" width="352" height="186" rx="14" fill="var(--bg-elevated)" stroke="var(--border-accent)" />
-          <rect x="82" y="60" width="96" height="150" rx="8" fill="var(--bg-subtle)" stroke="var(--border-subtle)" />
-          <rect x="94" y="76" width="60" height="8" rx="4" fill={`url(#${accentId})`} />
-          <rect x="94" y="96" width="72" height="6" rx="3" fill="var(--text-muted)" opacity="0.45" />
-          <rect x="94" y="112" width="54" height="6" rx="3" fill="var(--text-muted)" opacity="0.3" />
-          <rect x="94" y="128" width="66" height="6" rx="3" fill="var(--text-muted)" opacity="0.3" />
+          <rect
+            x="48"
+            y="34"
+            width="384"
+            height="202"
+            rx="10"
+            fill="var(--bg-elevated)"
+            stroke="var(--border-strong)"
+          />
+          <line x1="48" y1="62" x2="432" y2="62" stroke="var(--border-subtle)" />
+          <circle cx="66" cy="48" r="3" fill="var(--border-strong)" />
+          <circle cx="78" cy="48" r="3" fill="var(--border-strong)" />
+          <circle cx="90" cy="48" r="3" fill="var(--border-strong)" />
+          <rect x="356" y="43" width="60" height="10" rx="5" fill="var(--bg-subtle)" stroke="var(--border-subtle)" />
+          <circle cx="366" cy="48" r="2.5" fill="var(--status-dot)" />
 
-          {/* Live event cards */}
-          <rect x="194" y="60" width="204" height="66" rx="8" fill="var(--bg-subtle)" stroke="var(--border-subtle)" />
-          <circle cx="214" cy="82" r="5" fill="var(--status-dot)" />
-          <rect x="228" y="77" width="94" height="9" rx="4" fill="var(--text-primary)" opacity="0.85" />
-          <rect x="210" y="99" width="166" height="8" rx="4" fill={`url(#${accentId})`} opacity="0.6" />
+          {/* Sidebar */}
+          <rect x="64" y="76" width="94" height="144" rx="6" fill="var(--bg-subtle)" stroke="var(--border-subtle)" />
+          <rect x="76" y="92" width="52" height="6" rx="3" fill="var(--text-primary)" opacity="0.8" />
+          <rect x="76" y="110" width="66" height="5" rx="2.5" fill="var(--text-muted)" opacity="0.45" />
+          <rect x="76" y="124" width="48" height="5" rx="2.5" fill="var(--text-muted)" opacity="0.3" />
+          <rect x="76" y="138" width="60" height="5" rx="2.5" fill="var(--text-muted)" opacity="0.3" />
+          <rect x="76" y="152" width="42" height="5" rx="2.5" fill="var(--text-muted)" opacity="0.3" />
 
-          <rect x="194" y="140" width="96" height="70" rx="8" fill="var(--bg-subtle)" stroke="var(--border-subtle)" />
-          <rect x="208" y="156" width="44" height="7" rx="3" fill="var(--accent-cyan)" opacity="0.8" />
-          <rect x="208" y="172" width="66" height="22" rx="4" fill="var(--accent-indigo)" opacity="0.28" />
+          {/* Main operations panel */}
+          <rect x="172" y="76" width="244" height="66" rx="6" fill="var(--bg-subtle)" stroke="var(--border-accent)" />
+          <circle cx="188" cy="94" r="3.5" fill="var(--accent-indigo)" />
+          <rect x="200" y="90" width="112" height="7" rx="3.5" fill="var(--text-primary)" opacity="0.85" />
+          <rect x="184" y="112" width="214" height="6" rx="3" fill="var(--border-strong)" />
+          <rect x="184" y="112" width="142" height="6" rx="3" fill="var(--accent-indigo)" opacity="0.75" />
 
-          <rect x="302" y="140" width="96" height="70" rx="8" fill="var(--bg-subtle)" stroke="var(--border-subtle)" />
-          <rect x="316" y="156" width="52" height="7" rx="3" fill="var(--accent-violet)" opacity="0.85" />
-          <rect x="316" y="172" width="66" height="22" rx="4" fill="var(--accent-cyan)" opacity="0.24" />
+          <rect x="172" y="154" width="116" height="66" rx="6" fill="var(--bg-subtle)" stroke="var(--border-subtle)" />
+          <rect x="186" y="170" width="48" height="6" rx="3" fill="var(--text-muted)" opacity="0.6" />
+          <rect x="186" y="186" width="84" height="18" rx="4" fill="var(--bg-elevated)" stroke="var(--border-subtle)" />
+
+          <rect x="300" y="154" width="116" height="66" rx="6" fill="var(--bg-subtle)" stroke="var(--border-subtle)" />
+          <rect x="314" y="170" width="56" height="6" rx="3" fill="var(--text-muted)" opacity="0.6" />
+          <rect x="314" y="186" width="84" height="18" rx="4" fill="var(--bg-elevated)" stroke="var(--border-subtle)" />
         </g>
       )}
 
       {variant === 'analytics-moderation' && (
         <g>
-          <circle cx="340" cy="70" r="120" fill="var(--glow-cyan)" />
-          <circle cx="140" cy="220" r="100" fill="var(--glow-indigo)" />
-          <rect x="52" y="38" width="376" height="194" rx="14" fill="var(--bg-elevated)" stroke="var(--border-accent)" />
-          {/* Top KPI strip */}
-          <rect x="70" y="56" width="104" height="44" rx="8" fill="var(--bg-subtle)" stroke="var(--border-subtle)" />
-          <rect x="82" y="68" width="42" height="6" rx="3" fill="var(--text-muted)" opacity="0.5" />
-          <rect x="82" y="81" width="64" height="10" rx="4" fill="var(--accent-cyan)" />
+          <rect
+            x="44"
+            y="34"
+            width="392"
+            height="202"
+            rx="10"
+            fill="var(--bg-elevated)"
+            stroke="var(--border-strong)"
+          />
+          {/* KPI strip */}
+          {[60, 184, 308].map((x, idx) => (
+            <g key={x}>
+              <rect
+                x={x}
+                y="50"
+                width="112"
+                height="44"
+                rx="6"
+                fill="var(--bg-subtle)"
+                stroke={idx === 0 ? 'var(--border-accent)' : 'var(--border-subtle)'}
+              />
+              <rect x={x + 12} y="62" width="40" height="5" rx="2.5" fill="var(--text-muted)" opacity="0.5" />
+              <rect
+                x={x + 12}
+                y="74"
+                width={58 - idx * 6}
+                height="8"
+                rx="4"
+                fill={idx === 0 ? 'var(--accent-indigo)' : 'var(--text-primary)'}
+                opacity={idx === 0 ? 0.9 : 0.7}
+              />
+            </g>
+          ))}
 
-          <rect x="188" y="56" width="104" height="44" rx="8" fill="var(--bg-subtle)" stroke="var(--border-subtle)" />
-          <rect x="200" y="68" width="48" height="6" rx="3" fill="var(--text-muted)" opacity="0.5" />
-          <rect x="200" y="81" width="56" height="10" rx="4" fill="var(--accent-indigo)" />
-
-          <rect x="306" y="56" width="104" height="44" rx="8" fill="var(--bg-subtle)" stroke="var(--border-subtle)" />
-          <rect x="318" y="68" width="44" height="6" rx="3" fill="var(--text-muted)" opacity="0.5" />
-          <rect x="318" y="81" width="60" height="10" rx="4" fill="var(--accent-violet)" />
-
-          {/* Bar + trend line chart */}
-          <rect x="70" y="114" width="340" height="102" rx="8" fill="var(--bg-subtle)" stroke="var(--border-subtle)" />
-          {[36, 52, 44, 68, 58, 76, 62, 84].map((h, i) => (
+          {/* Telemetry & moderation throughput chart */}
+          <rect x="60" y="108" width="360" height="112" rx="6" fill="var(--bg-subtle)" stroke="var(--border-subtle)" />
+          {[32, 48, 40, 66, 54, 74, 62, 82].map((h, i) => (
             <rect
               key={i}
-              x={92 + i * 38}
+              x={84 + i * 40}
               y={204 - h}
               width="20"
               height={h}
-              rx="4"
-              fill={`url(#${accentId})`}
-              opacity={0.45 + i * 0.06}
+              rx="3"
+              fill={i === 7 ? 'var(--accent-indigo)' : 'var(--border-strong)'}
+              opacity={i === 7 ? 0.9 : 0.55 + i * 0.05}
             />
           ))}
           <path
-            d="M102 164 L140 148 L178 156 L216 132 L254 142 L292 124 L330 136 L368 118"
-            stroke="var(--accent-cyan)"
-            strokeWidth="2.5"
+            d="M94 168 L134 152 L174 160 L214 134 L254 146 L294 126 L334 138 L374 118"
+            stroke="var(--text-primary)"
+            strokeWidth="1.75"
             strokeLinecap="round"
             strokeLinejoin="round"
+            opacity="0.85"
           />
+          <circle cx="374" cy="118" r="4" fill="var(--accent-indigo)" />
         </g>
       )}
 
       {variant === 'web-game-lab' && (
         <g>
-          <circle cx="240" cy="95" r="130" fill="var(--glow-indigo)" />
-          <circle cx="370" cy="210" r="95" fill="var(--glow-cyan)" />
-          {/* Isometric tile platform */}
-          <polygon
-            points="240,56 396,132 240,208 84,132"
+          <rect
+            x="48"
+            y="34"
+            width="384"
+            height="202"
+            rx="10"
             fill="var(--bg-elevated)"
-            stroke="var(--border-accent)"
-            strokeWidth="1.5"
+            stroke="var(--border-strong)"
           />
-          <polygon
-            points="240,208 396,132 396,154 240,230"
-            fill="var(--accent-indigo)"
-            opacity="0.35"
-          />
-          <polygon
-            points="240,208 84,132 84,154 240,230"
-            fill="var(--accent-cyan)"
-            opacity="0.24"
-          />
-          {/* Isometric grid lines on platform */}
-          <path
-            d="M162 94 L318 170 M123 113 L279 189 M201 75 L357 151 M318 94 L162 170 M279 75 L123 151 M357 113 L201 189"
-            stroke="var(--border-subtle)"
-            strokeWidth="1"
-          />
-          {/* Stylized isometric blocks / interactive game nodes */}
-          <polygon points="240,86 276,104 240,122 204,104" fill={`url(#${accentId})`} />
-          <polygon points="240,122 276,104 276,134 240,152" fill="var(--accent-violet)" opacity="0.8" />
-          <polygon points="240,122 204,104 204,134 240,152" fill="var(--accent-cyan)" opacity="0.7" />
+          {/* Schema / CMS document graph */}
+          <rect x="66" y="54" width="126" height="162" rx="6" fill="var(--bg-subtle)" stroke="var(--border-subtle)" />
+          <rect x="80" y="70" width="64" height="7" rx="3.5" fill="var(--text-primary)" opacity="0.85" />
+          <rect x="80" y="90" width="96" height="24" rx="4" fill="var(--bg-elevated)" stroke="var(--border-accent)" />
+          <circle cx="92" cy="102" r="3" fill="var(--accent-indigo)" />
+          <rect x="102" y="99" width="56" height="5" rx="2.5" fill="var(--text-primary)" opacity="0.7" />
+          <rect x="80" y="124" width="96" height="24" rx="4" fill="var(--bg-elevated)" stroke="var(--border-subtle)" />
+          <rect x="92" y="133" width="60" height="5" rx="2.5" fill="var(--text-muted)" opacity="0.55" />
+          <rect x="80" y="158" width="96" height="24" rx="4" fill="var(--bg-elevated)" stroke="var(--border-subtle)" />
+          <rect x="92" y="167" width="48" height="5" rx="2.5" fill="var(--text-muted)" opacity="0.45" />
 
-          <polygon points="164,124 190,137 164,150 138,137" fill="var(--accent-cyan)" opacity="0.85" />
-          <polygon points="316,120 342,133 316,146 290,133" fill="var(--accent-violet)" opacity="0.85" />
+          {/* Multi-locale preview canvas */}
+          <rect x="208" y="54" width="206" height="162" rx="6" fill="var(--bg-subtle)" stroke="var(--border-subtle)" />
+          <rect x="224" y="70" width="42" height="14" rx="7" fill="var(--bg-elevated)" stroke="var(--border-strong)" />
+          <rect x="272" y="70" width="42" height="14" rx="7" fill="var(--bg-elevated)" stroke="var(--border-accent)" />
+          <rect x="224" y="100" width="154" height="10" rx="4" fill="var(--text-primary)" opacity="0.8" />
+          <rect x="224" y="118" width="118" height="6" rx="3" fill="var(--text-muted)" opacity="0.45" />
+          <rect x="224" y="140" width="80" height="58" rx="6" fill="var(--bg-elevated)" stroke="var(--border-subtle)" />
+          <rect x="314" y="140" width="84" height="58" rx="6" fill="var(--bg-elevated)" stroke="var(--border-subtle)" />
         </g>
       )}
     </svg>

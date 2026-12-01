@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { cn } from '../../utils/cn';
 
 interface BadgeProps {
   children: ReactNode;
@@ -8,17 +9,21 @@ interface BadgeProps {
 
 const VARIANT_CLASSES: Record<NonNullable<BadgeProps['variant']>, string> = {
   default: 'border-line bg-subtle text-fg-secondary',
-  accent: 'border-line-accent bg-elevated text-fg',
-  status: 'border-line bg-elevated text-fg',
+  accent: 'border-line-strong bg-elevated text-fg',
+  status: 'border-line bg-elevated text-fg-secondary',
 };
 
-export function Badge({ children, variant = 'default', className = '' }: BadgeProps) {
+export function Badge({ children, variant = 'default', className }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-medium ${VARIANT_CLASSES[variant]} ${className}`}
+      className={cn(
+        'inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-medium tracking-[0.04em] tabular-nums',
+        VARIANT_CLASSES[variant],
+        className,
+      )}
     >
       {variant === 'status' ? (
-        <span className="h-2 w-2 rounded-full bg-status shadow-[0_0_8px_var(--status-dot)]" aria-hidden="true" />
+        <span className="h-1.5 w-1.5 rounded-full bg-status" aria-hidden="true" />
       ) : null}
       {children}
     </span>

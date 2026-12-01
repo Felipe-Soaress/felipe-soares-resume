@@ -1,6 +1,9 @@
+import { AnimatePresence, motion } from 'motion/react';
 import { Moon, Sun } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
+import { DURATION, EASE_OUT, ICON_SWAP_VARIANTS } from '../../utils/motion';
+import { IconButton } from '../ui/IconAction';
 
 export function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
@@ -9,18 +12,39 @@ export function ThemeToggle() {
   const label = isDark ? t.a11y.switchToLight : t.a11y.switchToDark;
 
   return (
-    <button
-      type="button"
+    <IconButton
+      size="sm"
       onClick={toggleTheme}
       aria-label={label}
       title={label}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-elevated text-fg-secondary transition-colors hover:border-line-strong hover:bg-elevated-hover hover:text-fg"
     >
-      {isDark ? (
-        <Sun aria-hidden="true" className="h-4 w-4 text-cyan" />
-      ) : (
-        <Moon aria-hidden="true" className="h-4 w-4 text-indigo" />
-      )}
-    </button>
+      <AnimatePresence mode="wait" initial={false}>
+        {isDark ? (
+          <motion.span
+            key="sun"
+            variants={ICON_SWAP_VARIANTS}
+            initial="initial"
+            animate="animate"
+            exit="exit"
+            transition={{ duration: DURATION.fast, ease: EASE_OUT }}
+            className="inline-flex"
+          >
+            <Sun aria-hidden="true" className="h-4 w-4 text-fg" />
+          </motion.span>
+        ) : (
+          <motion.span
+            key="moon"
+            variants={ICON_SWAP_VARIANTS}
+            initial="initial"
+            animate="animate"
+            exit="exit"
+            transition={{ duration: DURATION.fast, ease: EASE_OUT }}
+            className="inline-flex"
+          >
+            <Moon aria-hidden="true" className="h-4 w-4 text-fg" />
+          </motion.span>
+        )}
+      </AnimatePresence>
+    </IconButton>
   );
 }
