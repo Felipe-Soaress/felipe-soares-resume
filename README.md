@@ -35,9 +35,9 @@ Edit `src/data/projects.ts`:
 - Place project screenshots in `public/projects/` (e.g. `public/projects/game-ops.webp`) and set `image: 'projects/game-ops.webp'`. Static paths are automatically resolved against the GitHub Pages base path via `resolveAssetUrl()`.
 - Localized titles, descriptions, and image `alt` text live in `src/i18n/en-US.ts` and `src/i18n/pt-BR.ts`.
 
-### 2. Add a Portuguese Resume PDF Later
-1. Drop your Portuguese PDF into `public/` (e.g. `public/felipe-soares-resume-pt.pdf`).
-2. Update the `'pt-BR'` entry in `src/data/profile.ts` (`resumePdf['pt-BR']`) and adjust `nav.resume` / `a11y.resumeDownload` in `src/i18n/pt-BR.ts`.
+### 2. Update Resume PDFs
+1. Replace `public/felipe-soares-resume-en.pdf` (English) or `public/felipe-soares-resume-pt.pdf` (Portuguese).
+2. File paths and suggested download names per locale are configured in `src/data/profile.ts` (`PROFILE.resumePdf`).
 
 ## Deploying to GitHub Pages
 

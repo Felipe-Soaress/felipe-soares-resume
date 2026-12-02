@@ -21,6 +21,9 @@ describe('Hero, About & Projects sections', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/senior frontend\s*engineer/i);
     expect(screen.getByText(/8\+ years of experience/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /explore my work/i })).toHaveAttribute('href', '#projects');
+    const enResumeLink = screen.getByRole('link', { name: /download cv/i });
+    expect(enResumeLink).toHaveAttribute('download', 'Felipe-Soares-Resume.pdf');
+    expect(enResumeLink.getAttribute('href')).toContain('felipe-soares-resume-en.pdf');
     expect(screen.getByRole('link', { name: /linkedin/i })).toHaveAttribute(
       'href',
       'https://www.linkedin.com/in/felipe-soares-dev/',
@@ -33,6 +36,14 @@ describe('Hero, About & Projects sections', () => {
     const cmsBtn = screen.getByRole('button', { name: /sanity cms/i });
     fireEvent.click(cmsBtn);
     expect(cmsBtn).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('points Hero resume CTA to the Portuguese PDF when locale is pt-BR', () => {
+    localStorage.setItem('felipe-resume-locale', 'pt-BR');
+    renderWithLang(<Hero />);
+    const ptResumeLink = screen.getByRole('link', { name: /baixar cv/i });
+    expect(ptResumeLink).toHaveAttribute('download', 'Felipe-Soares-Curriculo.pdf');
+    expect(ptResumeLink.getAttribute('href')).toContain('felipe-soares-resume-pt.pdf');
   });
 
   it('renders About section with 4 core engineering pillars', () => {

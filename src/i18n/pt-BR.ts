@@ -18,7 +18,7 @@ export const ptBR: TranslationDictionary = {
     openMenu: 'Abrir menu',
     closeMenu: 'Fechar menu',
     opensInNewTab: '(abre em uma nova aba)',
-    resumeDownload: 'Currículo (EN) — baixar PDF em inglês',
+    resumeDownload: 'Currículo — baixar PDF',
   },
   nav: {
     about: 'Sobre',
@@ -26,7 +26,7 @@ export const ptBR: TranslationDictionary = {
     experience: 'Experiência',
     skills: 'Habilidades',
     contact: 'Contato',
-    resume: 'Currículo (EN)',
+    resume: 'Currículo',
   },
   hero: {
     badge: (years) => `${years}+ Anos de Experiência`,
