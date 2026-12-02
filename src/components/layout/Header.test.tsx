@@ -51,8 +51,10 @@ describe('Header & SkipLink', () => {
 
     await user.click(screen.getByRole('button', { name: /pt.*português/i }));
     expect(screen.getByRole('link', { name: 'Experiência' })).toBeInTheDocument();
-    const ptResumeLink = screen.getByRole('link', { name: /currículo \(en\)/i });
-    expect(ptResumeLink).toHaveTextContent('Currículo (EN)');
+    const ptResumeLink = screen.getByRole('link', { name: /currículo.*pdf/i });
+    expect(ptResumeLink).toHaveTextContent('Currículo');
+    expect(ptResumeLink).toHaveAttribute('download', 'Felipe-Soares-Curriculo.pdf');
+    expect(ptResumeLink.getAttribute('href')).toContain('felipe-soares-resume-pt.pdf');
 
     await user.click(screen.getByRole('button', { name: /alternar para tema claro/i }));
     expect(document.documentElement.dataset.theme).toBe('light');
@@ -73,7 +75,7 @@ describe('Header & SkipLink', () => {
       'Experiência',
       'Habilidades',
       'Contact',
-      'Currículo (EN)',
+      'Currículo',
     ]);
 
     // Visible textContent must contain only the active locale label (no duplicate sizer text in DOM)
@@ -84,7 +86,7 @@ describe('Header & SkipLink', () => {
 
     expect(getSizers()).toEqual(enSizers);
     expect(screen.getByRole('link', { name: 'Habilidades' }).textContent).toBe('Habilidades');
-    expect(screen.getByRole('link', { name: /currículo \(en\)/i }).textContent).toBe('Currículo (EN)');
+    expect(screen.getByRole('link', { name: /currículo.*pdf/i }).textContent).toBe('Currículo');
   });
 
   it('mounts mobile menu outside <header>, locks scroll, closes on Escape restoring focus, and does not steal focus on nav click', async () => {
