@@ -1,75 +1,234 @@
-import { useId } from 'react';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { Boxes, Cpu, Globe2, Layers } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
+import { PROFILE } from '../../data/profile';
+import { cn } from '../../utils/cn';
+import { DURATION, EASE_OUT, SPRING_INDICATOR } from '../../utils/motion';
+
+type InspectorModuleId = 'microfrontends' | 'design-system' | 'headless-cms' | 'ai-workflow';
+
+interface InspectorModule {
+  id: InspectorModuleId;
+  Icon: typeof Boxes;
+  label: { 'en-US': string; 'pt-BR': string };
+  badge: string;
+  lines: { 'en-US': readonly string[]; 'pt-BR': readonly string[] };
+}
+
+const MODULES: readonly InspectorModule[] = [
+  {
+    id: 'microfrontends',
+    Icon: Boxes,
+    label: { 'en-US': 'Microfrontends', 'pt-BR': 'Microfrontends' },
+    badge: 'single-spa · Nx',
+    lines: {
+      'en-US': [
+        'shell.host   → shared auth & RBAC policy layer',
+        'mfe.registry → independent team apps & ops tools',
+        'monorepo     → Nx / Turborepo workspace builds',
+        'scope        → 30+ repositories in production',
+      ],
+      'pt-BR': [
+        'shell.host   → autenticação compartilhada e RBAC',
+        'mfe.registry → apps independentes e ferramentas ops',
+        'monorepo     → builds em workspace Nx / Turborepo',
+        'escala       → 30+ repositórios em produção',
+      ],
+    },
+  },
+  {
+    id: 'design-system',
+    Icon: Layers,
+    label: { 'en-US': 'Design Systems', 'pt-BR': 'Design Systems' },
+    badge: 'npm · Storybook',
+    lines: {
+      'en-US': [
+        'packages.ui  → versioned npm component libraries',
+        'a11y.gate    → WCAG 2.1 AA + keyboard navigation',
+        'docs.studio  → Storybook + Changesets releases',
+        'styling      → Tailwind CSS + design tokens',
+      ],
+      'pt-BR': [
+        'packages.ui  → bibliotecas npm versionadas',
+        'a11y.gate    → WCAG 2.1 AA + navegação por teclado',
+        'docs.studio  → Storybook + releases com Changesets',
+        'estilos      → Tailwind CSS + design tokens',
+      ],
+    },
+  },
+  {
+    id: 'headless-cms',
+    Icon: Globe2,
+    label: { 'en-US': 'Sanity CMS', 'pt-BR': 'Sanity CMS' },
+    badge: 'i18n · Geo',
+    lines: {
+      'en-US': [
+        'cms.dataset  → dynamic document types & schemas',
+        'locale.edge  → multi-language + geolocation rules',
+        'integrations → Greenhouse jobs + game pages',
+        'ownership    → sole FE dev for ~80% of platform',
+      ],
+      'pt-BR': [
+        'cms.dataset  → schemas e renderizadores dinâmicos',
+        'locale.edge  → multi-idioma + geolocalização',
+        'integrações  → vagas Greenhouse + páginas de jogos',
+        'liderança    → único dev FE em ~80% da plataforma',
+      ],
+    },
+  },
+  {
+    id: 'ai-workflow',
+    Icon: Cpu,
+    label: { 'en-US': 'AI & MCP', 'pt-BR': 'IA e MCP' },
+    badge: 'Claude Code',
+    lines: {
+      'en-US': [
+        'mcp.tools    → QA & Producers query live game data',
+        'sbom.skill   → Unibom dependency policy classifier',
+        'compliance   → automated legal flags → Sanity CMS',
+        'velocity     → AI-assisted workflows & code review',
+      ],
+      'pt-BR': [
+        'mcp.tools    → QA e Producers consultam dados live',
+        'sbom.skill   → classificador de licenças via Unibom',
+        'compliance   → revisão jurídica → publicação Sanity',
+        'velocidade   → fluxos assistidos por IA em produção',
+      ],
+    },
+  },
+];
 
 export function HeroArtwork() {
-  const uid = useId();
-  const ribbonA = `${uid}-a`;
-  const ribbonB = `${uid}-b`;
-  const strokeA = `${uid}-sa`;
-  const glow = `${uid}-glow`;
+  const { locale } = useLanguage();
+  const [activeModuleId, setActiveModuleId] = useState<InspectorModuleId>('microfrontends');
+  const activeModule = MODULES.find((m) => m.id === activeModuleId) ?? MODULES[0];
+
+  const formattedCommits = `${PROFILE.commitsCount.toLocaleString(locale)}+`;
+  const formattedRepos = `${PROFILE.reposCount}+`;
 
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-y-0 right-0 hidden w-[54%] overflow-hidden lg:block"
-    >
-      <svg
-        viewBox="0 0 640 540"
-        fill="none"
-        focusable="false"
-        className="h-full w-full"
-        preserveAspectRatio="xMaxYMid slice"
-      >
-        <defs>
-          <radialGradient id={glow} cx="68%" cy="42%" r="55%">
-            <stop offset="0%" stopColor="var(--glow-indigo)" />
-            <stop offset="55%" stopColor="var(--glow-cyan)" />
-            <stop offset="100%" stopColor="transparent" />
-          </radialGradient>
-          <linearGradient id={ribbonA} x1="120" y1="520" x2="600" y2="20" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="var(--accent-cyan)" stopOpacity="0.16" />
-            <stop offset="50%" stopColor="var(--accent-indigo)" stopOpacity="0.34" />
-            <stop offset="100%" stopColor="var(--accent-violet)" stopOpacity="0.46" />
-          </linearGradient>
-          <linearGradient id={ribbonB} x1="220" y1="540" x2="640" y2="140" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="var(--accent-cyan)" stopOpacity="0.08" />
-            <stop offset="60%" stopColor="var(--accent-indigo)" stopOpacity="0.24" />
-            <stop offset="100%" stopColor="var(--accent-violet)" stopOpacity="0.38" />
-          </linearGradient>
-          <linearGradient id={strokeA} x1="120" y1="520" x2="600" y2="20" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="var(--ribbon-a)" />
-            <stop offset="50%" stopColor="var(--ribbon-b)" />
-            <stop offset="100%" stopColor="var(--ribbon-c)" />
-          </linearGradient>
-        </defs>
+    <div className="relative pt-4 pb-10 sm:pb-12">
+      {/* Floating top-right credentials pill */}
+      <div className="mb-3 flex justify-end sm:absolute sm:top-0 sm:right-2 sm:z-20 sm:mb-0">
+        <div className="inline-flex items-center gap-2 rounded-full border border-line-accent bg-[var(--bg-header)] px-3.5 py-1.5 font-mono text-[11px] font-medium text-fg shadow-[var(--card-shadow)] backdrop-blur-xl tabular-nums">
+          <span className="h-1.5 w-1.5 rounded-full bg-status" aria-hidden="true" />
+          <span>
+            {formattedCommits} Commits · {formattedRepos} Repos · Fortis Games
+          </span>
+        </div>
+      </div>
 
-        <rect width="640" height="540" fill={`url(#${glow})`} />
+      {/* Main frosted glass Architecture Inspector window */}
+      <div className="gradient-border surface-card overflow-hidden rounded-2xl">
+        {/* Window bar */}
+        <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
+          <div className="flex items-center gap-2">
+            <span className="flex items-center gap-1.5" aria-hidden="true">
+              <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+              <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+              <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+            </span>
+            <span className="ml-2 font-mono text-[11px] font-medium text-fg">
+              Frontend Architecture Inspector
+            </span>
+          </div>
 
-        {/* Back architectural ribbon */}
-        <path
-          d="M270 540 L485 110 C497 86 520 72 546 72 L640 72 L640 165 L555 165 C538 165 522 175 514 190 L345 540 Z"
-          fill={`url(#${ribbonA})`}
-          stroke={`url(#${strokeA})`}
-          strokeWidth="1.25"
-        />
+          <span className="rounded-md border border-line-accent bg-subtle px-2 py-0.5 font-mono text-[10px] font-medium text-accent">
+            {activeModule.badge}
+          </span>
+        </div>
 
-        {/* Mid angled glass card evoking the stylized F geometry */}
-        <path
-          d="M110 470 L255 190 C268 165 294 150 322 150 L575 150 L525 245 L330 245 C313 245 297 254 289 270 L185 470 Z"
-          fill={`url(#${ribbonB})`}
-          stroke={`url(#${strokeA})`}
-          strokeWidth="1"
-          opacity="0.9"
-        />
+        {/* Interactive split pane */}
+        <div className="grid sm:grid-cols-12">
+          <div className="border-b border-line p-2.5 sm:col-span-5 sm:border-r sm:border-b-0 sm:p-3">
+            <p className="mb-2 px-2 font-mono text-[10px] tracking-[0.1em] uppercase text-fg-muted">
+              {locale === 'pt-BR' ? 'Domínios' : 'Core Systems'}
+            </p>
+            <div className="grid grid-cols-2 gap-1 sm:grid-cols-1">
+              {MODULES.map(({ id, Icon, label }) => {
+                const isSelected = id === activeModule.id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setActiveModuleId(id)}
+                    className={cn(
+                      'pressable relative z-10 flex items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-medium transition-colors',
+                      isSelected ? 'text-fg' : 'text-fg-secondary hover:text-fg',
+                    )}
+                  >
+                    {isSelected ? (
+                      <motion.span
+                        layoutId="hero-inspector-active"
+                        transition={SPRING_INDICATOR}
+                        aria-hidden="true"
+                        className="absolute inset-0 -z-10 rounded-lg border border-line-accent bg-elevated-hover"
+                      />
+                    ) : null}
+                    <Icon
+                      aria-hidden="true"
+                      className={cn('h-3.5 w-3.5 shrink-0', isSelected ? 'text-accent' : 'text-fg-muted')}
+                    />
+                    <span className="truncate">{label[locale]}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-        {/* Lower glass highlight frame */}
-        <path
-          d="M250 540 L370 308 C383 284 408 268 436 268 L640 268 L640 540 Z"
-          fill="var(--ribbon-fill)"
-          stroke={`url(#${strokeA})`}
-          strokeWidth="1"
-          opacity="0.7"
-        />
-      </svg>
+          <div className="min-h-[168px] p-4 sm:col-span-7 sm:p-4">
+            <p className="mb-2.5 font-mono text-[10px] tracking-[0.1em] uppercase text-fg-muted">
+              {locale === 'pt-BR' ? 'Arquitetura em Produção' : 'Production Architecture'}
+            </p>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.ul
+                key={`${activeModule.id}-${locale}`}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: DURATION.fast, ease: EASE_OUT }}
+                className="space-y-2 font-mono text-[11px] leading-relaxed text-fg-secondary"
+              >
+                {activeModule.lines[locale].map((line, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent" />
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </motion.ul>
+            </AnimatePresence>
+          </div>
+        </div>
+      </div>
+
+      {/* Overlapping lower-right Design System & Engineering Craft mini-card (replaces PixiJS preview) */}
+      <div className="mt-3 sm:absolute sm:right-3 sm:bottom-0 sm:z-20 sm:mt-0 sm:w-[270px]">
+        <div className="surface-card rounded-xl border-line-strong p-3.5 shadow-2xl">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-[10px] font-medium tracking-[0.08em] uppercase text-accent">
+              UI Craft & Tokens
+            </span>
+            <span className="font-mono text-[10px] text-fg-muted tabular-nums">WCAG 2.1 AA</span>
+          </div>
+
+          <div className="mt-2.5 grid grid-cols-3 gap-1.5 font-mono text-[10px] tabular-nums">
+            <div className="rounded-md border border-line bg-subtle px-2 py-1.5">
+              <span className="block text-fg-muted">Stack</span>
+              <span className="font-semibold text-fg">React 19</span>
+            </div>
+            <div className="rounded-md border border-line bg-subtle px-2 py-1.5">
+              <span className="block text-fg-muted">Types</span>
+              <span className="font-semibold text-fg">Strict TS</span>
+            </div>
+            <div className="rounded-md border border-line-accent bg-subtle px-2 py-1.5">
+              <span className="block text-fg-muted">Motion</span>
+              <span className="font-semibold text-accent">160ms</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

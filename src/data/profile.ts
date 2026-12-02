@@ -16,11 +16,9 @@ export const PROFILE = {
   experienceYears: 8,
   commitsCount: 2500,
   reposCount: 30,
-  /**
-   * To add a Portuguese CV later: drop the PDF in `public/` and point 'pt-BR' at it.
-   */
+  /** Localized PDFs in `public/` served according to the active locale. */
   resumePdf: {
     'en-US': { file: 'felipe-soares-resume-en.pdf', downloadName: 'Felipe-Soares-Resume.pdf' },
-    'pt-BR': { file: 'felipe-soares-resume-en.pdf', downloadName: 'Felipe-Soares-Resume.pdf' },
+    'pt-BR': { file: 'felipe-soares-resume-pt.pdf', downloadName: 'Felipe-Soares-Curriculo.pdf' },
   } satisfies Record<Locale, ResumePdf>,
 } as const;

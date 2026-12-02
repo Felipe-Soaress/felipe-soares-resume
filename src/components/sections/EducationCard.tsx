@@ -9,16 +9,16 @@ export function EducationCard() {
   const { education } = t.experience;
 
   return (
-    <article aria-labelledby="education-heading" className="surface-card mt-8 rounded-2xl p-6 sm:p-7">
+    <article aria-labelledby="education-heading" className="surface-card mt-7 rounded-2xl p-6 sm:p-7">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-start gap-3.5">
-          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line-accent bg-subtle text-violet">
+          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-subtle text-fg-secondary">
             <GraduationCap aria-hidden="true" className="h-5 w-5" />
           </span>
           <div>
             <h3
               id="education-heading"
-              className="font-sans text-xs font-semibold tracking-[0.12em] uppercase text-cyan"
+              className="font-mono text-[11px] font-medium tracking-[0.1em] uppercase text-fg-muted"
             >
               {education.heading}
             </h3>
@@ -27,13 +27,13 @@ export function EducationCard() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-fg-muted">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] text-fg-muted tabular-nums">
           <span>
             <time dateTime={String(EDUCATION.startYear)}>{EDUCATION.startYear}</time>
             {' – '}
             <time dateTime={String(EDUCATION.endYear)}>{EDUCATION.endYear}</time>
           </span>
-          <span className="inline-flex items-center gap-1">
+          <span className="inline-flex items-center gap-1 font-sans text-xs">
             <MapPin aria-hidden="true" className="h-3.5 w-3.5" />
             <span>{education.location}</span>
           </span>
@@ -41,17 +41,17 @@ export function EducationCard() {
       </div>
 
       <div className="mt-5">
-        <p className="mb-2 text-xs font-semibold tracking-wider uppercase text-fg-muted">
+        <p className="mb-2 font-mono text-[11px] font-medium tracking-[0.08em] uppercase text-fg-muted">
           {education.courseworkLabel}
         </p>
-        <TagList items={education.coursework} itemClassName="px-2.5 py-1" />
+        <TagList items={education.coursework} itemClassName="px-2.5 py-1 font-sans text-xs" />
       </div>
 
       <div className="mt-5 border-t border-line pt-5">
         <h5 className="text-sm font-semibold text-fg">{education.extensionTitle}</h5>
         <BulletList
           items={education.extensionPoints}
-          dotClassName="bg-violet"
+          dotClassName="bg-fg-muted"
           className="mt-2.5 space-y-1.5"
           itemGapClassName="gap-2.5"
         />

@@ -10,7 +10,7 @@ const SIZE_CLASSES: Record<IconActionSize, string> = {
 
 export function iconActionClassName(size: IconActionSize = 'md', className?: string): string {
   return cn(
-    'inline-flex items-center justify-center rounded-full border border-line bg-elevated text-fg-secondary transition-colors hover:border-line-accent hover:bg-elevated-hover hover:text-fg',
+    'pressable inline-flex items-center justify-center rounded-full border border-line bg-elevated text-fg-secondary hover:border-line-strong hover:bg-elevated-hover hover:text-fg',
     SIZE_CLASSES[size],
     className,
   );

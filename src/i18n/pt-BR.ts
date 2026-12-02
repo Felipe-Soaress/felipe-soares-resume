@@ -18,7 +18,7 @@ export const ptBR: TranslationDictionary = {
     openMenu: 'Abrir menu',
     closeMenu: 'Fechar menu',
     opensInNewTab: '(abre em uma nova aba)',
-    resumeDownload: 'Currículo (EN) — baixar PDF em inglês',
+    resumeDownload: 'Currículo — baixar PDF',
   },
   nav: {
     about: 'Sobre',
@@ -26,15 +26,22 @@ export const ptBR: TranslationDictionary = {
     experience: 'Experiência',
     skills: 'Habilidades',
     contact: 'Contato',
-    resume: 'Currículo (EN)',
+    resume: 'Currículo',
   },
   hero: {
     badge: (years) => `${years}+ Anos de Experiência`,
+    location: 'Londrina, BR · Remoto',
     titleLead: 'Engenheiro Frontend',
     titleAccent: 'Sênior',
     subtitle:
       'Construo aplicações web rápidas, escaláveis e acessíveis — de microfrontends e design systems a plataformas headless CMS e fluxos assistidos por IA.',
     ctaPrimary: 'Ver meus projetos',
+    ctaResume: 'Baixar CV',
+    metricsCommitsLabel: 'Commits',
+    metricsReposLabel: 'Repositórios',
+    metricsOrgCaption: 'Entregues na Fortis Games',
+    stackLabel: 'Arquitetura principal',
+    systemLabel: 'Topologia de Microfrontends e Design System',
   },
   about: {
     eyebrow: 'Sobre mim',
@@ -53,10 +60,21 @@ export const ptBR: TranslationDictionary = {
     },
   },
   projects: {
-    eyebrow: 'Projetos selecionados',
-    title: 'Trabalhos recentes',
+    eyebrow: 'Estudos de caso',
+    title: 'Trabalhos selecionados',
     viewAll: 'Ver todos os projetos',
-    comingSoon: 'Link em breve',
+    comingSoon: 'Ler estudo de caso técnico',
+    readCaseStudy: 'Ler estudo de caso',
+    caseStudyBadge: 'Estudo de Caso Técnico',
+    closeCaseStudy: 'Fechar estudo de caso',
+    caseStudySections: {
+      challenge: 'Contexto e desafio',
+      architecture: 'Arquitetura e decisões técnicas',
+      impact: 'Principais resultados',
+      stack: 'Tecnologias',
+    },
+    privateProjectNote:
+      'Construído para plataformas internas em produção. Links públicos e capturas visuais serão anexados aqui assim que projetos públicos forem publicados.',
     techLabel: 'Tecnologias',
     items: {
       'game-ops-platform': {
@@ -64,17 +82,63 @@ export const ptBR: TranslationDictionary = {
         description:
           'Plataforma central de operações para eventos in-game, catálogos de loja e conteúdo de jogos, com autenticação compartilhada e RBAC entre times.',
         imageAlt: 'Captura de tela da plataforma de operações de games',
+        caseStudy: {
+          period: '2024 – 2026',
+          company: 'Fortis Games',
+          challenge:
+            'Times independentes precisavam de um hub unificado de operações para gerenciar eventos ao vivo, itens de loja e catálogos de jogos sem duplicar autenticação, permissões ou componentes de UI entre repositórios.',
+          architecture: [
+            'Estabeleci um shell extensível de microfrontends permitindo que times integrassem aplicações independentes herdando autenticação compartilhada e RBAC.',
+            'Publiquei bibliotecas versionadas de componentes reutilizáveis como pacotes npm internos para garantir consistência visual e de interação entre ferramentas.',
+            'Estendi ferramentas de Model Context Protocol (MCP) integradas ao Claude Code para QA e Producers consultarem IDs de jogos, pacotes, disponibilidade e preços.',
+          ],
+          impact: [
+            'Acelerou entregas entre times em mais de 30 repositórios com uma única fonte de verdade para UI e controle de acesso.',
+            'Simplificou fluxos críticos de live-ops para agendamento de eventos, catálogos e itens de loja.',
+          ],
+        },
       },
       'analytics-moderation': {
         title: 'Suíte de Analytics e Moderação',
         description:
           'Dashboards de analytics para criadores e fluxos de moderação de vídeos com status de processamento em tempo real.',
         imageAlt: 'Captura de tela dos dashboards de analytics e moderação',
+        caseStudy: {
+          period: '2021 – 2024',
+          company: 'Fortis Games & Oktagon Games',
+          challenge:
+            'Times de moderação e suporte lidavam com alto volume de vídeos enviados por jogadores, denúncias e métricas de criadores em ferramentas fragmentadas, atrasando decisões e reprocessamentos.',
+          architecture: [
+            'Projetei uma interface unificada de moderação consolidando sinais de validação automatizada, status de processamento, comentários e denúncias.',
+            'Construí dashboards modulares em monorepo Nx e arquitetura de microfrontends com Remix, React, Tailwind CSS e atualizações via WebSocket.',
+            'Permiti aprovar, remover ou reexecutar pipelines de validação com falha diretamente pela fila de revisão.',
+          ],
+          impact: [
+            'Reduziu fricção operacional ao reunir status de validação, histórico e ações corretivas em uma única tela.',
+            'Entregou visibilidade clara de analytics para criadores cobrindo visualizações, interações e receita.',
+          ],
+        },
       },
       'web-game-lab': {
-        title: 'Laboratório de Jogos Web',
-        description: 'Protótipos jogáveis de jogos web entregues em ciclos semanais com PixiJS e fluxos assistidos por IA.',
-        imageAlt: 'Captura de tela de um protótipo de jogo web em PixiJS',
+        title: 'Plataforma Corporativa e Headless CMS',
+        description:
+          'Arquitetura multi-idioma em Sanity CMS para páginas corporativas, conteúdo por geolocalização, vagas do Greenhouse e compliance automatizado.',
+        imageAlt: 'Prévia da arquitetura headless CMS e plataforma corporativa',
+        caseStudy: {
+          period: '2024 – 2026',
+          company: 'Fortis Games',
+          challenge:
+            'Construir uma plataforma web corporativa multi-região com páginas dinâmicas de jogos, publicação localizada e documentação automatizada de licenças sem depender de engenharia a cada atualização.',
+          architecture: [
+            'Conduzi avaliações técnicas e POCs entre Sanity e Builder.io, atuando como único desenvolvedor frontend em ~80% da implementação em produção.',
+            'Arquitetei o dataset do Sanity e renderizadores dinâmicos com suporte a múltiplos idiomas, conteúdo por geolocalização, vagas do Greenhouse e páginas dedicadas por jogo.',
+            'Automatizei a documentação de licenças de terceiros via skill customizada processando arquivos SBOM do Unibom, classificando dependências e preparando o conteúdo para publicação no Sanity.',
+          ],
+          impact: [
+            'Deu autonomia para times não técnicos publicarem páginas localizadas de jogos, artigos e documentação de compliance.',
+            'Estabeleceu uma arquitetura tipada e escalável pronta para expansão entre novos títulos e regiões.',
+          ],
+        },
       },
     },
   },
@@ -174,7 +238,7 @@ export const ptBR: TranslationDictionary = {
     eyebrow: 'Contato',
     title: 'Aberto a novas oportunidades',
     description:
-      'Disponível para posições como Engenheiro Frontend Sênior, colaborações técnicas ou uma boa conversa sobre tecnologia e games.',
+      'Disponível para posições como Engenheiro Frontend Sênior, colaborações técnicas ou uma boa conversa sobre arquitetura e web.',
     cta: 'Entrar em contato',
     copyEmail: 'Copiar endereço de e-mail',
     copied: 'Endereço de e-mail copiado.',

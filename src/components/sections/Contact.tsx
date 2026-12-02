@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, Check, Copy, Mail } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { PROFILE } from '../../data/profile';
 import { cn } from '../../utils/cn';
+import { DURATION, EASE_OUT, ICON_SWAP_VARIANTS } from '../../utils/motion';
 import { GitHubIcon, LinkedInIcon } from '../icons/SocialIcons';
 import { ContactBackdrop } from '../illustrations/ContactBackdrop';
 import { ExternalLink } from '../ui/ExternalLink';
@@ -53,7 +55,7 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-heading" className="py-16 sm:py-20">
       <div className="container-page">
-        <div className="gradient-border surface-card relative overflow-hidden rounded-[20px] p-8 sm:p-10 lg:p-12">
+        <div className="gradient-border surface-card relative overflow-hidden rounded-2xl p-8 sm:p-10 lg:p-12">
           <ContactBackdrop />
 
           <div className="relative z-10 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
@@ -68,15 +70,18 @@ export function Contact() {
             <div className="flex flex-col items-start gap-5 lg:items-center">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition-opacity hover:opacity-95"
+                className="cta-primary group inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold"
               >
                 <span>{t.contact.cta}</span>
-                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                <ArrowRight
+                  aria-hidden="true"
+                  className="h-4 w-4 transition-transform duration-150 ease-[var(--ease-out)] group-hover:translate-x-0.5"
+                />
               </a>
 
               <ul
                 aria-label={t.contact.socialLabel}
-                className="flex items-center gap-3 text-fg-secondary"
+                className="flex items-center gap-2.5 text-fg-secondary"
               >
                 <li>
                   <ExternalLink
@@ -115,11 +120,33 @@ export function Contact() {
                     aria-label={t.contact.copyEmail}
                     title={t.contact.copyEmail}
                   >
-                    {copyStatus === 'copied' ? (
-                      <Check aria-hidden="true" className="h-4 w-4 text-status-text" />
-                    ) : (
-                      <Copy aria-hidden="true" className="h-4 w-4" />
-                    )}
+                    <AnimatePresence mode="wait" initial={false}>
+                      {copyStatus === 'copied' ? (
+                        <motion.span
+                          key="copied"
+                          variants={ICON_SWAP_VARIANTS}
+                          initial="initial"
+                          animate="animate"
+                          exit="exit"
+                          transition={{ duration: DURATION.fast, ease: EASE_OUT }}
+                          className="inline-flex"
+                        >
+                          <Check aria-hidden="true" className="h-4 w-4 text-status-text" />
+                        </motion.span>
+                      ) : (
+                        <motion.span
+                          key="copy"
+                          variants={ICON_SWAP_VARIANTS}
+                          initial="initial"
+                          animate="animate"
+                          exit="exit"
+                          transition={{ duration: DURATION.fast, ease: EASE_OUT }}
+                          className="inline-flex"
+                        >
+                          <Copy aria-hidden="true" className="h-4 w-4" />
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
                   </IconButton>
                 </li>
               </ul>

@@ -3,11 +3,11 @@ import { useLanguage } from '../../context/LanguageContext';
 import type { PillarId } from '../../i18n/types';
 import { SectionHeading } from '../ui/SectionHeading';
 
-const PILLARS: readonly { id: PillarId; Icon: typeof Zap; colorClass: string }[] = [
-  { id: 'performance', Icon: Zap, colorClass: 'text-cyan' },
-  { id: 'architecture', Icon: Box, colorClass: 'text-indigo' },
-  { id: 'collaboration', Icon: Users, colorClass: 'text-violet' },
-  { id: 'user-centric', Icon: Heart, colorClass: 'text-violet' },
+const PILLARS: readonly { id: PillarId; Icon: typeof Zap }[] = [
+  { id: 'performance', Icon: Zap },
+  { id: 'architecture', Icon: Box },
+  { id: 'collaboration', Icon: Users },
+  { id: 'user-centric', Icon: Heart },
 ];
 
 export function About() {
@@ -25,9 +25,9 @@ export function About() {
             className="lg:col-span-5"
           />
 
-          <div className="space-y-4 text-base leading-relaxed text-fg-secondary lg:col-span-7 lg:border-l lg:border-line lg:pl-10">
+          <div className="space-y-4 text-[15px] leading-relaxed text-fg-secondary sm:text-base lg:col-span-7 lg:border-l lg:border-line lg:pl-10">
             {t.about.paragraphs.map((paragraph, index) => (
-              <p key={index} className="max-w-[66ch]">
+              <p key={index} className="max-w-[64ch]">
                 {paragraph}
               </p>
             ))}
@@ -36,12 +36,12 @@ export function About() {
 
         <ul
           aria-label={t.about.pillarsLabel}
-          className="mt-12 grid grid-cols-2 gap-6 border-t border-line pt-8 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-line"
+          className="mt-12 grid grid-cols-2 gap-4 border-t border-line pt-8 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-line"
         >
-          {PILLARS.map(({ id, Icon, colorClass }) => (
-            <li key={id} className="flex items-center gap-3.5 lg:px-6 lg:first:pl-0 lg:last:pr-0">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-elevated">
-                <Icon aria-hidden="true" className={`h-5 w-5 ${colorClass}`} />
+          {PILLARS.map(({ id, Icon }) => (
+            <li key={id} className="group flex items-center gap-3 lg:px-6 lg:first:pl-0 lg:last:pr-0">
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-elevated text-fg-secondary transition-colors duration-150 ease-[var(--ease-out)] group-hover:border-line-strong group-hover:text-fg">
+                <Icon aria-hidden="true" className="h-4 w-4" />
               </span>
               <span className="text-sm font-medium text-fg">{t.about.pillars[id]}</span>
             </li>

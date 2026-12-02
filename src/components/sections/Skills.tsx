@@ -1,4 +1,5 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
+import { motion } from 'motion/react';
 import { useLanguage } from '../../context/LanguageContext';
 import {
   SKILL_CATEGORIES,
@@ -7,6 +8,7 @@ import {
   type SkillCategoryId,
 } from '../../data/skills';
 import { cn } from '../../utils/cn';
+import { DURATION, EASE_OUT, SPRING_INDICATOR } from '../../utils/motion';
 import { SkillIcon } from '../icons/SkillIcons';
 import { SectionHeading } from '../ui/SectionHeading';
 
@@ -62,7 +64,7 @@ export function Skills() {
             <div
               role="tablist"
               aria-label={t.skills.tablistLabel}
-              className="mt-6 flex flex-wrap gap-2"
+              className="mt-6 flex flex-wrap gap-1.5"
             >
               {SKILL_CATEGORIES.map((category, index) => {
                 const isSelected = category.id === activeCategory.id;
@@ -81,12 +83,20 @@ export function Skills() {
                     onClick={() => setActiveId(category.id)}
                     onKeyDown={handleTabKeyDown(index)}
                     className={cn(
-                      'rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors',
+                      'pressable relative z-10 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors',
                       isSelected
-                        ? 'border-line-accent bg-accent-gradient text-white shadow-sm'
-                        : 'border-line bg-elevated text-fg-secondary hover:border-line-strong hover:bg-elevated-hover hover:text-fg',
+                        ? 'border-transparent text-white'
+                        : 'border-line bg-elevated text-fg-secondary hover:border-line-accent hover:bg-elevated-hover hover:text-fg',
                     )}
                   >
+                    {isSelected ? (
+                      <motion.span
+                        layoutId="skills-active-tab"
+                        transition={SPRING_INDICATOR}
+                        aria-hidden="true"
+                        className="bg-accent-gradient absolute inset-0 -z-10 rounded-full shadow-sm"
+                      />
+                    ) : null}
                     {t.skills.categories[category.id]}
                   </button>
                 );
@@ -106,9 +116,13 @@ export function Skills() {
                 tabIndex={isSelected ? 0 : -1}
                 className="lg:col-span-8"
               >
-                <ul
+                <motion.ul
+                  key={isSelected ? `active-${category.id}` : `idle-${category.id}`}
+                  initial={isSelected ? { opacity: 0.4, y: 4 } : false}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: DURATION.fast, ease: EASE_OUT }}
                   className={cn(
-                    'grid gap-3',
+                    'grid gap-2.5',
                     category.id === 'core'
                       ? 'grid-cols-2 sm:grid-cols-3 xl:grid-cols-4'
                       : 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-3',
@@ -119,28 +133,28 @@ export function Skills() {
                     return (
                       <li
                         key={label}
-                        className="surface-card flex items-center gap-3 rounded-xl px-4 py-3.5 transition-colors hover:border-line-accent"
+                        className="surface-card flex items-center gap-3 rounded-xl px-4 py-3.5 hover:border-line-accent"
                       >
                         <SkillIcon id={skill.icon} className="h-5 w-5 shrink-0" />
                         <span className="text-sm font-medium text-fg">{label}</span>
                       </li>
                     );
                   })}
-                </ul>
+                </motion.ul>
               </div>
             );
           })}
         </div>
 
         <div className="mt-12 border-t border-line pt-8">
-          <h3 className="text-xs font-semibold tracking-[0.14em] uppercase text-fg-muted">
+          <h3 className="font-mono text-[11px] font-medium tracking-[0.1em] uppercase text-fg-muted">
             {t.skills.softSkillsTitle}
           </h3>
-          <ul className="mt-4 flex flex-wrap gap-2.5">
+          <ul className="mt-4 flex flex-wrap gap-2">
             {SOFT_SKILL_IDS.map((id) => (
               <li
                 key={id}
-                className="rounded-full border border-line bg-elevated px-4 py-1.5 text-xs font-medium text-fg-secondary"
+                className="rounded-full border border-line bg-elevated px-3.5 py-1.5 text-xs font-medium text-fg-secondary"
               >
                 {t.skills.softSkills[id]}
               </li>

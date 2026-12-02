@@ -13,6 +13,21 @@ export interface RoleCopy {
   achievements: readonly string[];
 }
 
+export interface ProjectCaseStudyCopy {
+  period: string;
+  company: string;
+  challenge: string;
+  architecture: readonly string[];
+  impact: readonly string[];
+}
+
+export interface ProjectItemCopy {
+  title: string;
+  description: string;
+  imageAlt: string;
+  caseStudy: ProjectCaseStudyCopy;
+}
+
 export interface TranslationDictionary {
   meta: {
     title: string;
@@ -42,10 +57,17 @@ export interface TranslationDictionary {
   };
   hero: {
     badge: (years: number) => string;
+    location: string;
     titleLead: string;
     titleAccent: string;
     subtitle: string;
     ctaPrimary: string;
+    ctaResume: string;
+    metricsCommitsLabel: string;
+    metricsReposLabel: string;
+    metricsOrgCaption: string;
+    stackLabel: string;
+    systemLabel: string;
   };
   about: {
     eyebrow: string;
@@ -60,8 +82,18 @@ export interface TranslationDictionary {
     title: string;
     viewAll: string;
     comingSoon: string;
+    readCaseStudy: string;
+    caseStudyBadge: string;
+    closeCaseStudy: string;
+    caseStudySections: {
+      challenge: string;
+      architecture: string;
+      impact: string;
+      stack: string;
+    };
+    privateProjectNote: string;
     techLabel: string;
-    items: Record<ProjectId, { title: string; description: string; imageAlt: string }>;
+    items: Record<ProjectId, ProjectItemCopy>;
   };
   experience: {
     eyebrow: string;

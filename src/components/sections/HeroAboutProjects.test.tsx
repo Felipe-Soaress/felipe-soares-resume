@@ -21,6 +21,9 @@ describe('Hero, About & Projects sections', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/senior frontend\s*engineer/i);
     expect(screen.getByText(/8\+ years of experience/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /explore my work/i })).toHaveAttribute('href', '#projects');
+    const enResumeLink = screen.getByRole('link', { name: /download cv/i });
+    expect(enResumeLink).toHaveAttribute('download', 'Felipe-Soares-Resume.pdf');
+    expect(enResumeLink.getAttribute('href')).toContain('felipe-soares-resume-en.pdf');
     expect(screen.getByRole('link', { name: /linkedin/i })).toHaveAttribute(
       'href',
       'https://www.linkedin.com/in/felipe-soares-dev/',
@@ -29,6 +32,18 @@ describe('Hero, About & Projects sections', () => {
       'href',
       'https://github.com/Felipe-Soaress',
     );
+    expect(screen.getByRole('button', { name: /microfrontends/i })).toHaveAttribute('aria-pressed', 'true');
+    const cmsBtn = screen.getByRole('button', { name: /sanity cms/i });
+    fireEvent.click(cmsBtn);
+    expect(cmsBtn).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('points Hero resume CTA to the Portuguese PDF when locale is pt-BR', () => {
+    localStorage.setItem('felipe-resume-locale', 'pt-BR');
+    renderWithLang(<Hero />);
+    const ptResumeLink = screen.getByRole('link', { name: /baixar cv/i });
+    expect(ptResumeLink).toHaveAttribute('download', 'Felipe-Soares-Curriculo.pdf');
+    expect(ptResumeLink.getAttribute('href')).toContain('felipe-soares-resume-pt.pdf');
   });
 
   it('renders About section with 4 core engineering pillars', () => {
@@ -52,6 +67,9 @@ describe('Hero, About & Projects sections', () => {
     const placeholderEvent = new MouseEvent('click', { bubbles: true, cancelable: true });
     fireEvent(placeholderLink, placeholderEvent);
     expect(placeholderEvent.defaultPrevented).toBe(true);
+    expect(screen.getByRole('dialog', { name: /game platform & ops tooling/i })).toBeInTheDocument();
+
+    fireEvent.keyDown(document, { key: 'Escape' });
 
     const realLink = screen.getByRole('link', { name: /analytics & moderation suite/i });
     expect(realLink).toHaveAttribute('href', 'https://example.com/project');

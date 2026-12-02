@@ -39,6 +39,6 @@ export const PROJECTS: readonly ProjectItem[] = [
     image: null,
     placeholderVariant: 'web-game-lab',
     icon: 'sparkles',
-    tags: ['React', 'PixiJS', 'TypeScript', 'MCP'],
+    tags: ['React', 'TypeScript', 'Sanity CMS', 'Design Systems'],
   },
 ];
